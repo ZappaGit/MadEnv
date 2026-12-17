@@ -12,7 +12,7 @@ Leyenda: ⬜ pendiente · 🔄 en curso · ✅ hecho
 | 0.2 | Test rojo y verde de `GET /health` | ✅ | 2026-12-17 |
 | 0.3 | ruff y mypy configurados y en verde | ✅ | 2026-12-17 |
 | 0.4 | `docker compose up -d` levanta api, postgis y redis; `curl localhost:8000/health` → `{"status":"ok"}` (HTTP 200). `Dockerfile` construye la imagen. El worker va en perfil `worker` porque `app.workers.importar` no existe aún ([ADR 0004](decisiones/0004-worker-compose-en-perfil.md)). Antes de la corrección, `up -d` fallaba al arrancar el worker | ✅ | 2026-12-17 |
-| 0.5 | CI validado en local con Python 3.12 (`.venv` con uv): YAML correcto, `pip install -e ".[dev]"`, `ruff check .`, `mypy`, `pytest -q` en verde. Pendiente ejecutar en remoto (GitHub Actions): no se ha hecho push | 🔄 | 2026-12-17 |
+| 0.5 | CI validado en local con Python 3.12 (`.venv` con uv): YAML correcto, `pip install -e ".[dev]"`, `ruff check .`, `mypy`, `pytest -q` en verde. Ejecutado en remoto en el PR #1 (GitHub Actions, run 50078570009): success | ✅ | 2026-12-17 |
 | 0.6 | ADR iniciales (Redis, PostGIS geography, AWS) | ✅ | 2026-12-17 |
 | 0.7 | `README.md` y `CONTRIBUTING.md` | ✅ | 2026-12-17 |
 
