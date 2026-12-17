@@ -16,7 +16,8 @@ Leyenda: ⬜ pendiente · 🔄 en curso · ✅ hecho
 | 0.6 | ADR iniciales (Redis, PostGIS geography, AWS) | ✅ | 2026-12-17 |
 | 0.7 | `README.md` y `CONTRIBUTING.md` | ✅ | 2026-12-17 |
 
-**Tokens (real / estimado):** pendiente de `/cost` (no facturado aquí). Contador interno de sesión: 15,00 M → 14,90 M (≈0,10 M de crecimiento de contexto, no equivale a tokens facturados) / 0,2 M entrada, 20 k salida estimados
+**Tokens (real / estimado):** real (telemetría Claude Code, repo `madenv`, últimos 30 días, 2 sesiones): entrada 0,19 M, salida 0,04 M, cache lectura 4,13 M, cache creación 0,16 M / estimado: 0,2 M entrada, 20 k salida
+**Coste IA (real estimado, no facturación):** 1,05 USD (Opus 5.5 0,90 USD; Haiku 5.5 0,15 USD)
 **Coste AWS (real / estimado):** 0 / 0 (sin despliegue)
 
 Prompt de la fase: [docs/fases/F0-andamiaje.md](fases/F0-andamiaje.md)
