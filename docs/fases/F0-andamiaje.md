@@ -23,7 +23,7 @@ Reglas:
 ```
 
 ## Criterio de cierre
-- [ ] `pytest`, `ruff check .` y `mypy` en verde.
-- [ ] Stack Compose levantado y `/health` responde (o motivo documentado si no es posible).
-- [ ] CI validado.
+- [x] `pytest`, `ruff check .` y `mypy` en verde (2026-12-17; `pytest` requería `pythonpath = ["."]` en `pyproject.toml`).
+- [ ] Stack Compose levantado y `/health` responde. **No posible aquí:** Docker no está instalado. Motivo documentado en SEGUIMIENTO.md (0.4).
+- [ ] CI validado (en local sí; en remoto, pendiente).
 - [ ] `docs/SEGUIMIENTO.md` actualizado con tokens y coste reales.

@@ -11,12 +11,12 @@ Leyenda: ⬜ pendiente · 🔄 en curso · ✅ hecho
 | 0.1 | Estructura Python (`pyproject.toml`, `app/`, `tests/`) | ✅ | 2026-12-17 |
 | 0.2 | Test rojo y verde de `GET /health` | ✅ | 2026-12-17 |
 | 0.3 | ruff y mypy configurados y en verde | ✅ | 2026-12-17 |
-| 0.4 | `docker-compose.yml` y `Dockerfile` escritos (sin probar: Docker no instalado) | 🔄 | 2026-12-17 |
-| 0.5 | CI en GitHub Actions (ruff, mypy, pytest) escrito (sin ejecutar en remoto) | 🔄 | 2026-12-17 |
+| 0.4 | `docker-compose.yml` y `Dockerfile` escritos (sin probar: Docker no instalado; `docker-compose.yml` referencia `app.workers.importar`, que aún no existe) | 🔄 | 2026-12-17 |
+| 0.5 | CI en GitHub Actions validado en local: YAML correcto, `pip install -e ".[dev]"`, `ruff check .`, `mypy`, `pytest -q` en verde. Pendiente ejecutar en remoto | 🔄 | 2026-12-17 |
 | 0.6 | ADR iniciales (Redis, PostGIS geography, AWS) | ✅ | 2026-12-17 |
 | 0.7 | `README.md` y `CONTRIBUTING.md` | ✅ | 2026-12-17 |
 
-**Tokens (real / estimado):** pendiente de medir / 0,2 M entrada, 20 k salida
+**Tokens (real / estimado):** no medidos (la sesión no expone contador de tokens) / 0,2 M entrada, 20 k salida
 **Coste AWS (real / estimado):** 0 / 0 (sin despliegue)
 
 Prompt de la fase: [docs/fases/F0-andamiaje.md](fases/F0-andamiaje.md)
