@@ -1,0 +1,41 @@
+services:
+  api:
+    build: .
+    command: uvicorn app.main:app --host 0.0.0.0 --port 8000
+    ports:
+      - "8000:8000"
+    environment:
+      DATABASE_URL: postgresql+psycopg://entorno:entorno@postgis:5432/entorno
+      REDIS_URL: redis://redis:6379/0
+    depends_on:
+      - postgis
+      - redis
+
+  worker:
+    build: .
+    command: arq app.workers.importar.WorkerSettings
+    environment:
+      DATABASE_URL: postgresql+psycopg://entorno:entorno@postgis:5432/entorno
+      REDIS_URL: redis://redis:6379/0
+    depends_on:
+      - postgis
+      - redis
+
+  postgis:
+    image: postgis/postgis:16-3.4
+    environment:
+      POSTGRES_USER: entorno
+      POSTGRES_PASSWORD: entorno
+      POSTGRES_DB: entorno
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+
+  redis:
+    image: redis:7-alpine
+    ports:
+      - "6379:6379"
+
+volumes:
+  pgdata:
