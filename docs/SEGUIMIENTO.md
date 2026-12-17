@@ -19,6 +19,89 @@ Leyenda: ⬜ pendiente · 🔄 en curso · ✅ hecho
 **Tokens (real / estimado):** pendiente de medir / 0,2 M entrada, 20 k salida
 **Coste AWS (real / estimado):** 0 / 0 (sin despliegue)
 
+Prompt de la fase: [docs/fases/F0-andamiaje.md](fases/F0-andamiaje.md)
+
+## Fase 1 – Dominio y consulta espacial
+
+Prompt de la fase: [docs/fases/F1-dominio-espacial.md](fases/F1-dominio-espacial.md)
+
+| # | Tarea | Estado | Fecha |
+|---|---|---|---|
+| 1.1 | Tests y lógica de proximidad | ⬜ | |
+| 1.2 | Modelo Equipamiento y migración Alembic | ⬜ | |
+| 1.3 | Repositorio `buscar_en_radio` con PostGIS real | ⬜ | |
+
+**Tokens (real / estimado):** — / 0,4 M entrada, 50 k salida
+**Coste AWS:** 0
+
+## Fase 2 – Geocodificación
+
+Prompt de la fase: [docs/fases/F2-geocodificacion.md](fases/F2-geocodificacion.md)
+
+| # | Tarea | Estado | Fecha |
+|---|---|---|---|
+| 2.1 | Cliente CartoCiudad con fixtures | ⬜ | |
+| 2.2 | Caché persistente y Redis | ⬜ | |
+| 2.3 | Mapa de errores 422/502 | ⬜ | |
+
+**Tokens (real / estimado):** — / 0,4 M entrada, 50 k salida
+**Coste AWS:** 0
+
+## Fase 3 – Importación de colegios y endpoint MVP
+
+Prompt de la fase: [docs/fases/F3-importacion-mvp.md](fases/F3-importacion-mvp.md)
+
+| # | Tarea | Estado | Fecha |
+|---|---|---|---|
+| 3.0 | Confirmar catálogo y licencia en datos.madrid.es (bloqueante) | ⬜ | |
+| 3.1 | Normalizador con muestra real | ⬜ | |
+| 3.2 | Job de importación idempotente | ⬜ | |
+| 3.3 | `GET /entorno` con contrato y e2e | ⬜ | |
+
+**Tokens (real / estimado):** — / 0,7 M entrada, 80 k salida
+**Coste AWS:** 0
+
+## Fase 4 – Más capas
+
+Prompt de la fase: [docs/fases/F4-mas-capas.md](fases/F4-mas-capas.md)
+
+| # | Tarea | Estado | Fecha |
+|---|---|---|---|
+| 4.1 | Centros de salud | ⬜ | |
+| 4.2 | Zonas verdes | ⬜ | |
+| 4.3 | POIs | ⬜ | |
+| 4.4 | Transporte (solo tras confirmar licencia) | ⬜ | |
+
+**Tokens (real / estimado):** — / 0,8 M entrada, 100 k salida
+**Coste AWS:** 0
+
+## Fase 4b – Acceso para agentes (B2A)
+
+Prompt de la fase: [docs/fases/F4b-agentes-mcp.md](fases/F4b-agentes-mcp.md)
+
+| # | Tarea | Estado | Fecha |
+|---|---|---|---|
+| 4b.1 | OpenAPI apto para agentes y `/llms.txt` | ⬜ | |
+| 4b.2 | Servidor MCP con herramientas | ⬜ | |
+| 4b.3 | API keys y rate limit | ⬜ | |
+
+**Tokens (real / estimado):** — / 0,3 M entrada, 40 k salida
+**Coste AWS:** +0–10 USD/mes
+
+## Fase 5 – Endurecimiento y despliegue en AWS
+
+Prompt de la fase: [docs/fases/F5-endurecimiento-aws.md](fases/F5-endurecimiento-aws.md)
+
+| # | Tarea | Estado | Fecha |
+|---|---|---|---|
+| 5.1 | Versionado `/v1` y caché con invalidación | ⬜ | |
+| 5.2 | Logs y métricas | ⬜ | |
+| 5.3 | Infra AWS validada (sin aplicar) | ⬜ | |
+| 5.4 | Despliegue (con confirmación previa) | ⬜ | |
+
+**Tokens (real / estimado):** — / 1,0 M entrada, 120 k salida
+**Coste AWS (real / estimado):** — / 15–80 USD/mes según opción A o B
+
 ## Decisiones abiertas
 - Catálogo exacto de capas y licencia (bloquea Fase 3).
 - Docker no está instalado en el equipo: Compose no puede probarse localmente hasta instalarlo.
