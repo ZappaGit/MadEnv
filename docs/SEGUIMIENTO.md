@@ -11,12 +11,12 @@ Leyenda: ⬜ pendiente · 🔄 en curso · ✅ hecho
 | 0.1 | Estructura Python (`pyproject.toml`, `app/`, `tests/`) | ✅ | 2026-12-17 |
 | 0.2 | Test rojo y verde de `GET /health` | ✅ | 2026-12-17 |
 | 0.3 | ruff y mypy configurados y en verde | ✅ | 2026-12-17 |
-| 0.4 | `docker-compose.yml` y `Dockerfile` escritos (sin probar: Docker no instalado; `docker-compose.yml` referencia `app.workers.importar`, que aún no existe) | 🔄 | 2026-12-17 |
-| 0.5 | CI en GitHub Actions validado en local: YAML correcto, `pip install -e ".[dev]"`, `ruff check .`, `mypy`, `pytest -q` en verde. Pendiente ejecutar en remoto | 🔄 | 2026-12-17 |
+| 0.4 | `docker compose up -d` levanta api, postgis y redis; `curl localhost:8000/health` → `{"status":"ok"}` (HTTP 200). `Dockerfile` construye la imagen. El worker va en perfil `worker` porque `app.workers.importar` no existe aún ([ADR 0004](decisiones/0004-worker-compose-en-perfil.md)). Antes de la corrección, `up -d` fallaba al arrancar el worker | ✅ | 2026-12-17 |
+| 0.5 | CI validado en local con Python 3.12 (`.venv` con uv): YAML correcto, `pip install -e ".[dev]"`, `ruff check .`, `mypy`, `pytest -q` en verde. Pendiente ejecutar en remoto (GitHub Actions): no se ha hecho push | 🔄 | 2026-12-17 |
 | 0.6 | ADR iniciales (Redis, PostGIS geography, AWS) | ✅ | 2026-12-17 |
 | 0.7 | `README.md` y `CONTRIBUTING.md` | ✅ | 2026-12-17 |
 
-**Tokens (real / estimado):** no medidos (la sesión no expone contador de tokens) / 0,2 M entrada, 20 k salida
+**Tokens (real / estimado):** pendiente de `/cost` (no facturado aquí). Contador interno de sesión: 15,00 M → 14,90 M (≈0,10 M de crecimiento de contexto, no equivale a tokens facturados) / 0,2 M entrada, 20 k salida estimados
 **Coste AWS (real / estimado):** 0 / 0 (sin despliegue)
 
 Prompt de la fase: [docs/fases/F0-andamiaje.md](fases/F0-andamiaje.md)
@@ -104,4 +104,5 @@ Prompt de la fase: [docs/fases/F5-endurecimiento-aws.md](fases/F5-endurecimiento
 
 ## Decisiones abiertas
 - Catálogo exacto de capas y licencia (bloquea Fase 3).
-- Docker no está instalado en el equipo: Compose no puede probarse localmente hasta instalarlo.
+- Worker de Compose: en perfil `worker` hasta que exista `app.workers.importar` y `arq` en dependencias (Fase 3, [ADR 0004](decisiones/0004-worker-compose-en-perfil.md)).
+- CI en remoto (GitHub Actions) sin validar: pendiente de un push autorizado.

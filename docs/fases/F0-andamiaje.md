@@ -24,6 +24,6 @@ Reglas:
 
 ## Criterio de cierre
 - [x] `pytest`, `ruff check .` y `mypy` en verde (2026-12-17; `pytest` requería `pythonpath = ["."]` en `pyproject.toml`).
-- [ ] Stack Compose levantado y `/health` responde. **No posible aquí:** Docker no está instalado. Motivo documentado en SEGUIMIENTO.md (0.4).
-- [ ] CI validado (en local sí; en remoto, pendiente).
+- [x] Stack Compose levantado y `/health` responde (2026-12-17: `docker compose up -d` → api, postgis y redis en marcha; `curl localhost:8000/health` → `{"status":"ok"}`, HTTP 200). El worker va en perfil `worker` ([ADR 0004](../decisiones/0004-worker-compose-en-perfil.md)).
+- [ ] CI validado (en local sí, con Python 3.12: ruff, mypy y pytest en verde; en remoto, pendiente: no se ha hecho push).
 - [ ] `docs/SEGUIMIENTO.md` actualizado con tokens y coste reales.
