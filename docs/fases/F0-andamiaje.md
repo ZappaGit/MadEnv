@@ -23,7 +23,7 @@ Reglas:
 ```
 
 ## Criterio de cierre
-- [ ] `pytest`, `ruff check .` y `mypy` en verde.
-- [ ] Stack Compose levantado y `/health` responde (o motivo documentado si no es posible).
-- [ ] CI validado.
-- [ ] `docs/SEGUIMIENTO.md` actualizado con tokens y coste reales.
+- [x] `pytest`, `ruff check .` y `mypy` en verde (2026-12-17; `pytest` requería `pythonpath = ["."]` en `pyproject.toml`).
+- [x] Stack Compose levantado y `/health` responde (2026-12-17: `docker compose up -d` → api, postgis y redis en marcha; `curl localhost:8000/health` → `{"status":"ok"}`, HTTP 200). El worker va en perfil `worker` ([ADR 0004](../decisiones/0004-worker-compose-en-perfil.md)).
+- [x] CI validado (local con Python 3.12: ruff, mypy y pytest en verde; remoto: run 50078570009 en PR #1, success).
+- [x] `docs/SEGUIMIENTO.md` actualizado con tokens y coste reales (telemetría Claude Code, 2026-12-17; coste estimado 1,05 USD).

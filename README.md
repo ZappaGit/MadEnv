@@ -16,7 +16,7 @@ pytest
 uvicorn app.main:app --reload
 ```
 
-Stack completo con Docker: `docker compose up -d`.
+Stack con Docker: `docker compose up -d` (levanta API, PostGIS y Redis). El worker de importación está en el perfil `worker` hasta la Fase 3 (ver [ADR 0004](docs/decisiones/0004-worker-compose-en-perfil.md)).
 
 ## Documentación
 
