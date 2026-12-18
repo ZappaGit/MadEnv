@@ -1,43 +1,54 @@
 # MadEnv
 
-API que, dada una dirección o una urbanización de Madrid, devuelve los equipamientos y servicios de alrededor (colegios, centros de salud, zonas verdes, transporte, puntos de interés) con distancia, fuente y fecha de actualización.
+An API that, given an address or a development in Madrid, returns the nearby facilities and services (schools, health centres, green areas, transport, points of interest). Each result includes its distance, its source, and the date it was downloaded.
 
-## Estado
+## Status
 
-Fase 0 (andamiaje). Ver [docs/SEGUIMIENTO.md](docs/SEGUIMIENTO.md).
+Phase 1 (domain model and spatial query) is done. Phase 2 (geocoding) is next. See [docs/SEGUIMIENTO.md](docs/SEGUIMIENTO.md) for the full roadmap and progress.
 
-## Arranque local
+## Quick start
+
+Requirements: Python 3.12 and Docker (for PostGIS).
 
 ```bash
 python -m venv .venv
-.venv/Scripts/activate
+source .venv/bin/activate        # Windows: .venv\Scripts\activate
 pip install -e ".[dev]"
-pytest
+
+docker compose up -d postgis     # PostGIS 16 + 3.4 on localhost:5432
+alembic upgrade head             # create the schema
+pytest                           # unit + integration tests (integration needs PostGIS)
 uvicorn app.main:app --reload
 ```
 
-Stack con Docker: `docker compose up -d` (levanta API, PostGIS y Redis). El worker de importación está en el perfil `worker` hasta la Fase 3 (ver [ADR 0004](docs/decisiones/0004-worker-compose-en-perfil.md)).
+The database URL is read from `DATABASE_URL` (default: `postgresql+psycopg://entorno:entorno@localhost:5432/entorno`). The default credentials are for local development only.
 
-## Documentación
+To run the full stack in containers: `docker compose up -d` starts the API, PostGIS and Redis. The import worker lives in the `worker` profile until Phase 3 (see [ADR 0004](docs/decisiones/0004-worker-compose-en-perfil.md)).
 
-- [CONTRIBUTING.md](CONTRIBUTING.md): flujo TDD y comandos.
-- [docs/decisiones/](docs/decisiones/): decisiones de arquitectura (ADR).
+## Documentation
 
-## Alcance inicial (MVP)
+- [CONTRIBUTING.md](CONTRIBUTING.md): TDD workflow and commands.
+- [docs/DATOS.md](docs/DATOS.md): data model and the spatial query.
+- [docs/decisiones/](docs/decisiones/): architecture decision records (ADRs).
 
-- Entrada: dirección de Madrid capital.
-- Una capa: equipamientos educativos municipales.
-- Radio fijo (500 m y 1 km).
-- Endpoint `GET /entorno?direccion=...`.
+Project documentation is written in Spanish.
 
-## Principios
+## Scope (MVP)
 
-- Es proximidad, no un ranking: los criterios de admisión escolar son públicos y regulados, y la respuesta lo indica.
-- Cada elemento devuelto lleva fuente, licencia y fecha de descarga.
-- Caché de geocodificación persistente para no repetir llamadas a CartoCiudad.
+- Input: an address in the city of Madrid.
+- One layer: municipal educational facilities.
+- Fixed search radii (500 m and 1 km).
+- Endpoint `GET /entorno?direccion=...` (planned for Phase 3).
 
-## Pendiente de decidir
+## Principles
 
-- Catálogo exacto de capas del Ayuntamiento y su licencia de reutilización.
-- Si se incluye transporte (EMT, Metro, BiciMAD) desde el MVP o en una fase posterior.
-- Si el servicio se publica para otros laboratorios o solo para uso propio.
+- This is proximity, not a ranking. Public-school admission criteria are public and regulated, and the response says so.
+- Every returned item carries its source, licence and download date.
+- Geocoding results are cached persistently to avoid repeated calls to CartoCiudad.
+- Distances are straight-line metres (PostGIS `geography`), not walking distances.
+
+## Open questions
+
+- Exact catalogue of municipal layers and their reuse licence.
+- Whether public transport (EMT, Metro, BiciMAD) is in the MVP or a later phase.
+- Whether the service is published for other labs or kept for internal use only.

@@ -106,4 +106,4 @@ Prompt de la fase: [docs/fases/F5-endurecimiento-aws.md](fases/F5-endurecimiento
 ## Decisiones abiertas
 - Catálogo exacto de capas y licencia (bloquea Fase 3).
 - Worker de Compose: en perfil `worker` hasta que exista `app.workers.importar` y `arq` en dependencias (Fase 3, [ADR 0004](decisiones/0004-worker-compose-en-perfil.md)).
-- CI en remoto (GitHub Actions) sin validar: pendiente de un push autorizado.
+- CI en remoto con el servicio `postgis` de la Fase 1 sin validar: pendiente de un push o PR autorizado.
