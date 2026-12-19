@@ -13,7 +13,6 @@ services:
 
   worker:
     build: .
-    profiles: ["worker"]
     command: arq app.workers.importar.WorkerSettings
     environment:
       DATABASE_URL: postgresql+psycopg://entorno:entorno@postgis:5432/entorno

@@ -22,6 +22,7 @@ def insertar(session: Session, *, categoria: str, nombre: str, lat: float, lon: 
         Equipamiento(
             categoria=categoria,
             nombre=nombre,
+            id_externo=nombre,
             geom=WKTElement(f"POINT({lon} {lat})", srid=4326),
             fuente="test",
             licencia="test",
@@ -109,3 +110,28 @@ def test_indice_gist_existe_sobre_geom(session: Session):
 
     # Assert
     assert any("USING gist" in definicion and "(geom)" in definicion for definicion in definiciones)
+
+
+def test_buscar_en_radio_sin_categoria_devuelve_todas_las_categorias(session: Session):
+    # Arrange
+    insertar(session, categoria="colegio", nombre="un_colegio", lat=CERCA, lon=SOL_LON)
+    insertar(session, categoria="centro_salud", nombre="un_centro", lat=CERCA, lon=SOL_LON)
+
+    # Act
+    resultado = buscar_en_radio(session, SOL_LAT, SOL_LON, 500)
+
+    # Assert
+    assert sorted(e.categoria for e in resultado) == ["centro_salud", "colegio"]
+
+
+def test_buscar_en_radio_devuelve_fuente_licencia_y_fecha_de_descarga(session: Session):
+    # Arrange
+    insertar(session, categoria="colegio", nombre="cerca", lat=CERCA, lon=SOL_LON)
+
+    # Act
+    resultado = buscar_en_radio(session, SOL_LAT, SOL_LON, 500, "colegio")
+
+    # Assert
+    assert resultado[0].fuente == "test"
+    assert resultado[0].licencia == "test"
+    assert resultado[0].descargado_en == datetime(2026, 12, 18, tzinfo=UTC)

@@ -28,9 +28,9 @@ Prompt de la fase: [docs/fases/F1-dominio-espacial.md](fases/F1-dominio-espacial
 
 | # | Tarea | Estado | Fecha |
 |---|---|---|---|
-| 1.1 | Tests y lógica de proximidad | ⬜ | |
-| 1.2 | Modelo Equipamiento y migración Alembic | ⬜ | |
-| 1.3 | Repositorio `buscar_en_radio` con PostGIS real | ⬜ | |
+| 1.1 | Tests y lógica de proximidad | ✅ | 2026-12-18 |
+| 1.2 | Modelo Equipamiento y migración Alembic | ✅ | 2026-12-18 |
+| 1.3 | Repositorio `buscar_en_radio` con PostGIS real | ✅ | 2026-12-18 |
 
 **Tokens (real / estimado):** — / 0,4 M entrada, 50 k salida
 **Coste AWS:** 0
@@ -41,9 +41,9 @@ Prompt de la fase: [docs/fases/F2-geocodificacion.md](fases/F2-geocodificacion.m
 
 | # | Tarea | Estado | Fecha |
 |---|---|---|---|
-| 2.1 | Cliente CartoCiudad con fixtures | ⬜ | |
-| 2.2 | Caché persistente y Redis | ⬜ | |
-| 2.3 | Mapa de errores 422/502 | ⬜ | |
+| 2.1 | Cliente CartoCiudad con fixtures (respuestas reales capturadas; sin red en tests) | ✅ | 2026-12-19 |
+| 2.2 | Caché persistente (`geocode_cache`, migración 0002) y Redis delante ([ADR 0006](decisiones/0006-cache-geocodificacion.md)) | ✅ | 2026-12-19 |
+| 2.3 | Mapa de errores 422/502 en `GET /geocodificar` ([GEOCODIFICACION.md](GEOCODIFICACION.md)) | ✅ | 2026-12-19 |
 
 **Tokens (real / estimado):** — / 0,4 M entrada, 50 k salida
 **Coste AWS:** 0
@@ -54,10 +54,10 @@ Prompt de la fase: [docs/fases/F3-importacion-mvp.md](fases/F3-importacion-mvp.m
 
 | # | Tarea | Estado | Fecha |
 |---|---|---|---|
-| 3.0 | Confirmar catálogo y licencia en datos.madrid.es (bloqueante) | ⬜ | |
-| 3.1 | Normalizador con muestra real | ⬜ | |
-| 3.2 | Job de importación idempotente | ⬜ | |
-| 3.3 | `GET /entorno` con contrato y e2e | ⬜ | |
+| 3.0 | Confirmar catálogo y licencia en datos.madrid.es: dataset [300614-0](https://datos.madrid.es/dataset/300614-0-centros-educativos), licencia CC BY 4.0 leída en la página del dataset ([CAPAS](CAPAS.md)) | ✅ | 2026-12-19 |
+| 3.1 | Normalizador con muestra real (`tests/fixtures/capas/`). **Cambio respecto al prompt:** no hay reproyección ETRS89→WGS84 porque la fuente ya publica WGS84; se valida que las coordenadas sean finitas y estén en la caja de la Comunidad de Madrid | ✅ | 2026-12-19 |
+| 3.2 | Job de importación idempotente (arq, `INSERT … ON CONFLICT`); migración 0003 | ✅ | 2026-12-19 |
+| 3.3 | `GET /entorno` con contrato, e2e por HTTP y OpenAPI con ejemplos | ✅ | 2026-12-19 |
 
 **Tokens (real / estimado):** — / 0,7 M entrada, 80 k salida
 **Coste AWS:** 0
@@ -104,6 +104,9 @@ Prompt de la fase: [docs/fases/F5-endurecimiento-aws.md](fases/F5-endurecimiento
 **Coste AWS (real / estimado):** — / 15–80 USD/mes según opción A o B
 
 ## Decisiones abiertas
-- Catálogo exacto de capas y licencia (bloquea Fase 3).
+- Catálogo y licencia de la capa de colegios: resueltos (CC BY 4.0, dataset 300614-0; ver [CAPAS](CAPAS.md)). Abiertos para las capas de la Fase 4.
+- Alcance de «colegios»: la capa incluye colegios públicos y concertados/privados (`ColegiosPublicos` + `ColegiosPrivadosConcertados`), no solo municipales. Pendiente de confirmar con el usuario.
 - Worker de Compose: en perfil `worker` hasta que exista `app.workers.importar` y `arq` en dependencias (Fase 3, [ADR 0004](decisiones/0004-worker-compose-en-perfil.md)).
-- CI en remoto con el servicio `postgis` de la Fase 1 sin validar: pendiente de un push o PR autorizado.
+- CI en remoto sin validar: pendiente de un push o PR autorizado. Desde la Fase 3 necesita dos servicios, `postgis` (Fase 1) y `redis` (el test e2e de `/entorno` usa Redis real en `/15`).
+- Empaquetado (regresión de Fase 1, corregida en Fase 2): `pip install -e` fallaba por la detección de paquetes en layout plano (`app` y `migrations` a la vez). Se fija `[tool.setuptools.packages.find] include = ["app*"]`. Verificado con instalación editable y `docker compose build api`; el CI remoto sigue sin validar.
+- Tests de integración: comparten la base de datos local, así que cada test borra solo sus claves dentro de su transacción. No ejecutar la API contra la base de tests sin limpiar después.

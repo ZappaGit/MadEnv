@@ -1,6 +1,6 @@
 # Datos: modelo y consulta espacial
 
-Estado: Fase 1 (ver [SEGUIMIENTO](SEGUIMIENTO.md)).
+Estado: Fases 1 y 3 (ver [SEGUIMIENTO](SEGUIMIENTO.md)). Las fuentes y licencias de cada capa están en [CAPAS](CAPAS.md).
 
 ## Modelo `Equipamiento`
 
@@ -11,6 +11,7 @@ Tabla `equipamientos` (`app/models/equipamiento.py`, migración `migrations/vers
 | `id`            | integer, PK                 | autoincremental                                 |
 | `categoria`     | varchar(64), índice B-tree  | p. ej. `colegio`, `centro_salud`                |
 | `nombre`        | varchar(255)                |                                                 |
+| `id_externo`    | varchar(64), NOT NULL       | identificador en la fuente; con `fuente`, clave única (migración 0003) |
 | `geom`          | geography(Point, 4326)      | WGS84; índice GIST `ix_equipamientos_geom`      |
 | `fuente`        | varchar(255)                | origen del dato (catálogo)                      |
 | `licencia`      | varchar(255)                | licencia del dato de origen                     |
@@ -54,10 +55,18 @@ Conclusión: no hay que confiar en un radio exacto. Los tests usan margen de mil
 
 `app/services/proximity.py` → `filtrar_por_radio(candidatos, radio_m)`. Recibe candidatos que ya traen `distancia_m` calculada por PostGIS; no recalcula distancias (evita dos definiciones de distancia en el código). Filtra con límite inclusivo y ordena ascendente.
 
+## Importación
+
+- `app/services/normalizer.py`: convierte el feed Atom en equipamientos y cuenta cada descarte por motivo. Parser seguro (`defusedxml`).
+- `app/services/importacion.py`: `importar` hace `INSERT … ON CONFLICT (fuente, id_externo) DO UPDATE`. Es idempotente.
+- `app/workers/importar.py`: trabajo de arq. Descarga, normaliza e importa.
+- Restricción `uq_equipamientos_fuente_id_externo (fuente, id_externo)`: es la clave de idempotencia.
+
 ## Índices
 
 - `ix_equipamientos_geom`: `gist (geom)`.
 - `ix_equipamientos_categoria`: `btree (categoria)`.
+- `uq_equipamientos_fuente_id_externo`: `btree (fuente, id_externo)`, único.
 
 Comprobación: `\d equipamientos` en el contenedor `postgis`.
 

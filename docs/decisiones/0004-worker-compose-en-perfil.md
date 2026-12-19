@@ -1,6 +1,6 @@
 # ADR 0004: Worker de Compose en perfil opcional hasta la Fase 3
 
-**Estado:** aceptada
+**Estado:** superada en la Fase 3 (el perfil `worker` se retira)
 
 ## Contexto
 `docker-compose.yml` define el servicio `worker` con `arq app.workers.importar.WorkerSettings`. Ese módulo aún no existe (llega en la Fase 3) y `arq` no está en las dependencias, así que la imagen tampoco lo incluye.
@@ -14,3 +14,6 @@ Asignar al servicio `worker` el perfil `worker` (`profiles: ["worker"]`). Un `do
 - El stack por defecto arranca y `/health` responde.
 - Al empezar la Fase 3 hay que quitar el perfil o documentar el flag `--profile worker` en el README, y añadir `arq` a las dependencias.
 - Compose no valida que el módulo exista hasta que se arranca el perfil; el riesgo queda acotado a quien use el perfil antes de tiempo.
+
+## Actualización (Fase 3)
+`app.workers.importar` y `arq` ya existen, así que el perfil se retira: el servicio `worker` arranca con el resto del stack. El disparo de la importación es manual: `python -m app.workers.encolar`. No se usa n8n ni EventBridge, así que no hay ADR asociado; la programación automática llegará con la Fase 5.

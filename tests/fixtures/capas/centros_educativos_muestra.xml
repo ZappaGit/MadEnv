@@ -1,0 +1,168 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<feed xmlns="http://www.w3.org/2005/Atom" xmlns:georss="http://www.georss.org/georss" xmlns:geo="http://www.w3.org/2003/01/geo/wgs84_pos#" xmlns:dc="http://purl.org/dc/elements/1.1/">
+<title>Centros educativos en Madrid</title>
+<link href="https://datos.madrid.es/egob/catalogo/300614-0-centros-educativos" rel="self"/>
+<link href="https://datos.madrid.es" type="text/html" rel="alternate"/>
+<id>300614-0</id>
+<icon>https://datos.madrid.es/favicon.ico</icon>
+<subtitle> Relación centros educativos de cualquier tipo en Madrid: asociaciones, aulas formativas, escuelas, centros de educación de personas adultas, centros de educación especial, colegios públicos, concertados y privados, escuelas de artes, escuelas infantiles, institutos, etc.  A fecha de febrero de 2023 se encuentran más de 2100 centros inscritos. Esta relación puede no ser exhaustiva. 
+  Fuente:  www.madrid.es   </subtitle>
+<generator uri="https://datos.madrid.es">https://datos.madrid.es</generator>
+<entry>
+<title>CEIPSO Adolfo Suárez</title>
+<link href="http://www.madrid.es/sites/v/index.jsp?vgnextchannel=bfa48ab43d6bb410VgnVCM100000171f5a0aRCRD&amp;vgnextoid=a9344b6faa61c010VgnVCM1000000b205a0aRCRD" type="text/html" rel="alternate"/>
+<id>176850</id>
+<content type="html">&lt;p&gt;ENSEÑANZAS: Segundo ciclo de E. Infantil - Primaria - Educación Secundaria Obligatoria&lt;/p&gt;&lt;p&gt;&lt;a target="_blank" href="http://www.madrid.es/sites/v/index.jsp?vgnextchannel=bfa48ab43d6bb410VgnVCM100000171f5a0aRCRD&amp;vgnextoid=a9344b6faa61c010VgnVCM1000000b205a0aRCRD" &gt;www.madrid.es&lt;/a&gt;&lt;/p&gt;</content>
+<category scheme="$" term="https://datos.madrid.es/egob/kos/entidadesYorganismos/CentrosEducacion/ColegiosPublicos"/>
+<georss:point>40.48860266655876 -3.6525544243312855</georss:point>
+<geo:lat>40.48860266655876</geo:lat>
+<geo:long>-3.6525544243312855</geo:long>
+</entry>
+<entry>
+<title>CEIPSO Pedro Duque</title>
+<link href="http://www.madrid.es/sites/v/index.jsp?vgnextchannel=bfa48ab43d6bb410VgnVCM100000171f5a0aRCRD&amp;vgnextoid=ee844b6faa61c010VgnVCM1000000b205a0aRCRD" type="text/html" rel="alternate"/>
+<id>176881</id>
+<content type="html">&lt;p&gt;ENSEÑANZA: Educación Infantil (Segundo Ciclo) - Primaria&lt;/p&gt;&lt;p&gt;&lt;a target="_blank" href="http://www.madrid.es/sites/v/index.jsp?vgnextchannel=bfa48ab43d6bb410VgnVCM100000171f5a0aRCRD&amp;vgnextoid=ee844b6faa61c010VgnVCM1000000b205a0aRCRD" &gt;www.madrid.es&lt;/a&gt;&lt;/p&gt;</content>
+<category scheme="$" term="https://datos.madrid.es/egob/kos/entidadesYorganismos/CentrosEducacion/ColegiosPublicos"/>
+<georss:point>40.39721845156279 -3.607306131972689</georss:point>
+<geo:lat>40.39721845156279</geo:lat>
+<geo:long>-3.607306131972689</geo:long>
+</entry>
+<entry>
+<title>CEIPSO Rudyard Kipling</title>
+<link href="http://www.madrid.es/sites/v/index.jsp?vgnextchannel=bfa48ab43d6bb410VgnVCM100000171f5a0aRCRD&amp;vgnextoid=1be4bff6a9cdc910VgnVCM200000f921e388RCRD" type="text/html" rel="alternate"/>
+<id>50253025</id>
+<content type="html">&lt;p&gt;ENSEÑANZA: Educación Infantil (Segundo Ciclo) - Primaria&lt;/p&gt;&lt;p&gt;&lt;a target="_blank" href="http://www.madrid.es/sites/v/index.jsp?vgnextchannel=bfa48ab43d6bb410VgnVCM100000171f5a0aRCRD&amp;vgnextoid=1be4bff6a9cdc910VgnVCM200000f921e388RCRD" &gt;www.madrid.es&lt;/a&gt;&lt;/p&gt;</content>
+<category scheme="$" term="https://datos.madrid.es/egob/kos/entidadesYorganismos/CentrosEducacion/ColegiosPublicos"/>
+<georss:point>40.403622341177964 -3.563546130666276</georss:point>
+<geo:lat>40.403622341177964</geo:lat>
+<geo:long>-3.563546130666276</geo:long>
+</entry>
+<entry>
+<title>Colegio Público Agustín Rodriguez Sahagún</title>
+<link href="http://www.madrid.es/sites/v/index.jsp?vgnextchannel=bfa48ab43d6bb410VgnVCM100000171f5a0aRCRD&amp;vgnextoid=706c615f4eb66110VgnVCM1000000b205a0aRCRD" type="text/html" rel="alternate"/>
+<id>4693138</id>
+<content type="html">&lt;p&gt;ENSEÑANZA: Educacion Infantil - Primaria - Enseñanza biling&amp;uuml;e&lt;/p&gt;&lt;p&gt;&lt;a target="_blank" href="http://www.madrid.es/sites/v/index.jsp?vgnextchannel=bfa48ab43d6bb410VgnVCM100000171f5a0aRCRD&amp;vgnextoid=706c615f4eb66110VgnVCM1000000b205a0aRCRD" &gt;www.madrid.es&lt;/a&gt;&lt;/p&gt;</content>
+<category scheme="$" term="https://datos.madrid.es/egob/kos/entidadesYorganismos/CentrosEducacion/ColegiosPublicos"/>
+<georss:point>40.36803998494376 -3.6221677428793977</georss:point>
+<geo:lat>40.36803998494376</geo:lat>
+<geo:long>-3.6221677428793977</geo:long>
+</entry>
+<entry>
+<title>Colegio Público Agustina Díez</title>
+<link href="http://www.madrid.es/sites/v/index.jsp?vgnextchannel=bfa48ab43d6bb410VgnVCM100000171f5a0aRCRD&amp;vgnextoid=dd68a3f5ca71c010VgnVCM1000000b205a0aRCRD" type="text/html" rel="alternate"/>
+<id>5075</id>
+<content type="html">&lt;p&gt;ENSEÑANZA: Educación infantil - Primaria&lt;/p&gt;&lt;p&gt;&lt;a target="_blank" href="http://www.madrid.es/sites/v/index.jsp?vgnextchannel=bfa48ab43d6bb410VgnVCM100000171f5a0aRCRD&amp;vgnextoid=dd68a3f5ca71c010VgnVCM1000000b205a0aRCRD" &gt;www.madrid.es&lt;/a&gt;&lt;/p&gt;</content>
+<category scheme="$" term="https://datos.madrid.es/egob/kos/entidadesYorganismos/CentrosEducacion/ColegiosPublicos"/>
+<georss:point>40.3881909372302 -3.647236724917086</georss:point>
+<geo:lat>40.3881909372302</geo:lat>
+<geo:long>-3.647236724917086</geo:long>
+</entry>
+<entry>
+<title>Academia Darío Estudio</title>
+<link href="http://www.madrid.es/sites/v/index.jsp?vgnextchannel=bfa48ab43d6bb410VgnVCM100000171f5a0aRCRD&amp;vgnextoid=bfb1ff632081c010VgnVCM1000000b205a0aRCRD" type="text/html" rel="alternate"/>
+<id>167390</id>
+<content type="html">&lt;p&gt;ENSEÑANZA: BACHILLERATO (Humanidades  y C. Sociales - Ciencias y Tecnología)&lt;/p&gt;&lt;p&gt;&lt;a target="_blank" href="http://www.madrid.es/sites/v/index.jsp?vgnextchannel=bfa48ab43d6bb410VgnVCM100000171f5a0aRCRD&amp;vgnextoid=bfb1ff632081c010VgnVCM1000000b205a0aRCRD" &gt;www.madrid.es&lt;/a&gt;&lt;/p&gt;</content>
+<category scheme="$" term="https://datos.madrid.es/egob/kos/entidadesYorganismos/CentrosEducacion/ColegiosPrivadosConcertados"/>
+<georss:point>40.42249057800178 -3.7098176178133118</georss:point>
+<geo:lat>40.42249057800178</geo:lat>
+<geo:long>-3.7098176178133118</geo:long>
+</entry>
+<entry>
+<title>Altair, Colegio Internacional</title>
+<link href="http://www.madrid.es/sites/v/index.jsp?vgnextchannel=bfa48ab43d6bb410VgnVCM100000171f5a0aRCRD&amp;vgnextoid=7d277b503a71c010VgnVCM1000000b205a0aRCRD" type="text/html" rel="alternate"/>
+<id>5373</id>
+<content type="html">&lt;p&gt;ENSEÑANZA: Educación infantil - Primaria - ESO - BACHILLERATO (Humanidades y Ciencias Sociales - Ciencias)&lt;/p&gt;&lt;p&gt;&lt;a target="_blank" href="http://www.madrid.es/sites/v/index.jsp?vgnextchannel=bfa48ab43d6bb410VgnVCM100000171f5a0aRCRD&amp;vgnextoid=7d277b503a71c010VgnVCM1000000b205a0aRCRD" &gt;www.madrid.es&lt;/a&gt;&lt;/p&gt;</content>
+<category scheme="$" term="https://datos.madrid.es/egob/kos/entidadesYorganismos/CentrosEducacion/ColegiosPrivadosConcertados"/>
+<georss:point>40.463788404722166 -3.685847945340213</georss:point>
+<geo:lat>40.463788404722166</geo:lat>
+<geo:long>-3.685847945340213</geo:long>
+</entry>
+<entry>
+<title>Centro de Educación Especial C.R.E. Antonio Vicente Mosquete</title>
+<link href="http://www.madrid.es/sites/v/index.jsp?vgnextchannel=bfa48ab43d6bb410VgnVCM100000171f5a0aRCRD&amp;vgnextoid=0c9072e5167a2210VgnVCM1000000b205a0aRCRD" type="text/html" rel="alternate"/>
+<id>5388127</id>
+<content type="html">&lt;p&gt;Enseñanzas  Educación especial:  Educación Básica Obligatoria  Transición vida adulta&lt;/p&gt;&lt;p&gt;&lt;a target="_blank" href="http://www.madrid.es/sites/v/index.jsp?vgnextchannel=bfa48ab43d6bb410VgnVCM100000171f5a0aRCRD&amp;vgnextoid=0c9072e5167a2210VgnVCM1000000b205a0aRCRD" &gt;www.madrid.es&lt;/a&gt;&lt;/p&gt;</content>
+<category scheme="$" term="https://datos.madrid.es/egob/kos/entidadesYorganismos/CentrosEducacion/ColegiosPrivadosConcertados"/>
+<georss:point>40.414653784980985 -3.6594300576131475</georss:point>
+<geo:lat>40.414653784980985</geo:lat>
+<geo:long>-3.6594300576131475</geo:long>
+</entry>
+<entry>
+<title>Centro de Enseñanza Liceo Consul</title>
+<link href="http://www.madrid.es/sites/v/index.jsp?vgnextchannel=bfa48ab43d6bb410VgnVCM100000171f5a0aRCRD&amp;vgnextoid=8ad8ae10c471c010VgnVCM1000000b205a0aRCRD" type="text/html" rel="alternate"/>
+<id>5574</id>
+<content type="html">&lt;p&gt;ENSEÑANZA: Educación infantil - Primaria - ESO - Enseñanza biling&amp;uuml;e&lt;/p&gt;&lt;p&gt;&lt;a target="_blank" href="http://www.madrid.es/sites/v/index.jsp?vgnextchannel=bfa48ab43d6bb410VgnVCM100000171f5a0aRCRD&amp;vgnextoid=8ad8ae10c471c010VgnVCM1000000b205a0aRCRD" &gt;www.madrid.es&lt;/a&gt;&lt;/p&gt;</content>
+<category scheme="$" term="https://datos.madrid.es/egob/kos/entidadesYorganismos/CentrosEducacion/ColegiosPrivadosConcertados"/>
+<georss:point>40.3819882800236 -3.6701501353017556</georss:point>
+<geo:lat>40.3819882800236</geo:lat>
+<geo:long>-3.6701501353017556</geo:long>
+</entry>
+<entry>
+<title>Centro de Enseñanza Pablo VI. Instituto Católico de Estudios (ICE)</title>
+<link href="http://www.madrid.es/sites/v/index.jsp?vgnextchannel=bfa48ab43d6bb410VgnVCM100000171f5a0aRCRD&amp;vgnextoid=4778021e2be74610VgnVCM2000001f4a900aRCRD" type="text/html" rel="alternate"/>
+<id>10746501</id>
+<content type="html">&lt;p&gt;Enseñanzas   Segundo ciclo de Educación Infantil Educación Primaria Educación Secundaria Obligatoria Bachillerato:  Ciencias Humanidades y Ciencias Sociales   Formación Profesional de Grado Superior  Servicios Socioculturales y a la Comunidad: Educación Infantil Informática y Comunicaciones: Administración de Sistemas Informáticos en Red  Administración y Gestión: Administración y Finanzas&lt;/p&gt;&lt;p&gt;&lt;a target="_blank" href="http://www.madrid.es/sites/v/index.jsp?vgnextchannel=bfa48ab43d6bb410VgnVCM100000171f5a0aRCRD&amp;vgnextoid=4778021e2be74610VgnVCM2000001f4a900aRCRD" &gt;www.madrid.es&lt;/a&gt;&lt;/p&gt;</content>
+<category scheme="$" term="https://datos.madrid.es/egob/kos/entidadesYorganismos/CentrosEducacion/ColegiosPrivadosConcertados"/>
+<georss:point>40.461629590269965 -3.6981146452736002</georss:point>
+<geo:lat>40.461629590269965</geo:lat>
+<geo:long>-3.6981146452736002</geo:long>
+</entry>
+<entry>
+<title>Casa de Niños Daniel Vázquez Díaz</title>
+<link href="http://www.madrid.es/sites/v/index.jsp?vgnextchannel=bfa48ab43d6bb410VgnVCM100000171f5a0aRCRD&amp;vgnextoid=85133ceac6b4f110VgnVCM2000000c205a0aRCRD" type="text/html" rel="alternate"/>
+<id>5236566</id>
+<content type="html">&lt;p&gt;ENSEÑANZA: Educación infantil (Primer Ciclo)&lt;/p&gt;&lt;p&gt;&lt;a target="_blank" href="http://www.madrid.es/sites/v/index.jsp?vgnextchannel=bfa48ab43d6bb410VgnVCM100000171f5a0aRCRD&amp;vgnextoid=85133ceac6b4f110VgnVCM2000000c205a0aRCRD" &gt;www.madrid.es&lt;/a&gt;&lt;/p&gt;</content>
+<category scheme="$" term="https://datos.madrid.es/egob/kos/entidadesYorganismos/CentrosEducacion/EscuelasInfantilesPublicas"/>
+<georss:point>40.464777111936684 -3.7130226942453906</georss:point>
+<geo:lat>40.464777111936684</geo:lat>
+<geo:long>-3.7130226942453906</geo:long>
+</entry>
+<entry>
+<title>Casa de Niños Giner de los Ríos</title>
+<link href="http://www.madrid.es/sites/v/index.jsp?vgnextchannel=bfa48ab43d6bb410VgnVCM100000171f5a0aRCRD&amp;vgnextoid=cff7d468e4b4f110VgnVCM2000000c205a0aRCRD" type="text/html" rel="alternate"/>
+<id>5236471</id>
+<content type="html">&lt;p&gt;ENSEÑANZA: Educación infantil (Primer Ciclo)&lt;/p&gt;&lt;p&gt;&lt;a target="_blank" href="http://www.madrid.es/sites/v/index.jsp?vgnextchannel=bfa48ab43d6bb410VgnVCM100000171f5a0aRCRD&amp;vgnextoid=cff7d468e4b4f110VgnVCM2000000c205a0aRCRD" &gt;www.madrid.es&lt;/a&gt;&lt;/p&gt;</content>
+<category scheme="$" term="https://datos.madrid.es/egob/kos/entidadesYorganismos/CentrosEducacion/EscuelasInfantilesPublicas"/>
+<georss:point>40.379529471156005 -3.6684765035279683</georss:point>
+<geo:lat>40.379529471156005</geo:lat>
+<geo:long>-3.6684765035279683</geo:long>
+</entry>
+<entry>
+<title>Casa de Niños Lope de Vega</title>
+<link href="http://www.madrid.es/sites/v/index.jsp?vgnextchannel=bfa48ab43d6bb410VgnVCM100000171f5a0aRCRD&amp;vgnextoid=e26f68540e41c010VgnVCM2000000c205a0aRCRD" type="text/html" rel="alternate"/>
+<id>73983</id>
+<content type="html">&lt;p&gt;ENSEÑANZA: Educación infantil (Primer Ciclo)&lt;/p&gt;&lt;p&gt;&lt;a target="_blank" href="http://www.madrid.es/sites/v/index.jsp?vgnextchannel=bfa48ab43d6bb410VgnVCM100000171f5a0aRCRD&amp;vgnextoid=e26f68540e41c010VgnVCM2000000c205a0aRCRD" &gt;www.madrid.es&lt;/a&gt;&lt;/p&gt;</content>
+<category scheme="$" term="https://datos.madrid.es/egob/kos/entidadesYorganismos/CentrosEducacion/EscuelasInfantilesPublicas"/>
+<georss:point>40.39460546257796 -3.7232402248952865</georss:point>
+<geo:lat>40.39460546257796</geo:lat>
+<geo:long>-3.7232402248952865</geo:long>
+</entry>
+<entry>
+<title>ABC Schule (Alemán)</title>
+<link href="http://www.madrid.es/sites/v/index.jsp?vgnextchannel=bfa48ab43d6bb410VgnVCM100000171f5a0aRCRD&amp;vgnextoid=d167e229b31f9110VgnVCM2000000c205a0aRCRD" type="text/html" rel="alternate"/>
+<id>4916066</id>
+<content type="html">&lt;p&gt;EDUCACIÓN: Infantil Primer y segundo ciclo  IDIOMA: Alemán&lt;/p&gt;&lt;p&gt;&lt;a target="_blank" href="http://www.madrid.es/sites/v/index.jsp?vgnextchannel=bfa48ab43d6bb410VgnVCM100000171f5a0aRCRD&amp;vgnextoid=d167e229b31f9110VgnVCM2000000c205a0aRCRD" &gt;www.madrid.es&lt;/a&gt;&lt;/p&gt;</content>
+<georss:point>40.44793196689411 -3.6813824984159287</georss:point>
+<geo:lat>40.44793196689411</geo:lat>
+<geo:long>-3.6813824984159287</geo:long>
+</entry>
+<entry>
+<title>Centro Educativo Global College</title>
+<link href="http://www.madrid.es/sites/v/index.jsp?vgnextchannel=bfa48ab43d6bb410VgnVCM100000171f5a0aRCRD&amp;vgnextoid=9ca7fea0c82fd610VgnVCM1000001d4a900aRCRD" type="text/html" rel="alternate"/>
+<id>11047975</id>
+<content type="html">&lt;p&gt;ENSEÑANZA: Bachillerato (Ciencias - Humanidades y Ciencias Sociales)&lt;/p&gt;&lt;p&gt;&lt;a target="_blank" href="http://www.madrid.es/sites/v/index.jsp?vgnextchannel=bfa48ab43d6bb410VgnVCM100000171f5a0aRCRD&amp;vgnextoid=9ca7fea0c82fd610VgnVCM1000001d4a900aRCRD" &gt;www.madrid.es&lt;/a&gt;&lt;/p&gt;</content>
+<georss:point>40.43997301440045 -3.6846395872903357</georss:point>
+<geo:lat>40.43997301440045</geo:lat>
+<geo:long>-3.6846395872903357</geo:long>
+</entry>
+<entry>
+<title>Centro educativo-terapéutico Norte</title>
+<link href="http://www.madrid.es/sites/v/index.jsp?vgnextchannel=bfa48ab43d6bb410VgnVCM100000171f5a0aRCRD&amp;vgnextoid=a5a25528043fe410VgnVCM2000000c205a0aRCRD" type="text/html" rel="alternate"/>
+<id>8162638</id>
+<content type="html">&lt;p&gt;Centro educativo-terapéutico&lt;/p&gt;&lt;p&gt;Enseñanzas:  Educación Primaria Educación Secundaria Obligatoria&lt;/p&gt;&lt;p&gt;&lt;a target="_blank" href="http://www.madrid.es/sites/v/index.jsp?vgnextchannel=bfa48ab43d6bb410VgnVCM100000171f5a0aRCRD&amp;vgnextoid=a5a25528043fe410VgnVCM2000000c205a0aRCRD" &gt;www.madrid.es&lt;/a&gt;&lt;/p&gt;</content>
+<georss:point>40.48573061724817 -3.690991442742392</georss:point>
+<geo:lat>40.48573061724817</geo:lat>
+<geo:long>-3.690991442742392</geo:long>
+</entry>
+</feed>

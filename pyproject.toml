@@ -11,15 +11,24 @@ dependencies = [
     "geoalchemy2>=0.15",
     "alembic>=1.13",
     "psycopg[binary]>=3.2",
+    "httpx>=0.27",
+    "redis>=5",
+    "defusedxml>=0.7",
+    "arq>=0.26",
 ]
 
 [project.optional-dependencies]
 dev = [
     "pytest>=8",
-    "httpx>=0.27",
+    "respx>=0.21",
+    "fakeredis>=2.23",
     "ruff>=0.6",
     "mypy>=1.11",
 ]
+
+[tool.setuptools.packages.find]
+# Solo el paquete de la aplicación: migrations/ y tests/ no son paquetes instalables.
+include = ["app*"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
@@ -27,6 +36,7 @@ pythonpath = ["."]
 addopts = "-ra"
 markers = [
     "integration: requiere PostGIS accesible en DATABASE_URL",
+    "e2e: arranca uvicorn como subproceso contra la base de test",
 ]
 
 [tool.ruff]
@@ -40,3 +50,7 @@ select = ["E", "F", "I", "B", "UP"]
 python_version = "3.12"
 strict = true
 files = ["app"]
+
+[[tool.mypy.overrides]]
+module = ["defusedxml.*"]
+ignore_missing_imports = true

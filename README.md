@@ -4,7 +4,7 @@ An API that, given an address or a development in Madrid, returns the nearby fac
 
 ## Status
 
-Phase 1 (domain model and spatial query) is done. Phase 2 (geocoding) is next. See [docs/SEGUIMIENTO.md](docs/SEGUIMIENTO.md) for the full roadmap and progress.
+Phases 1 (domain model and spatial query), 2 (geocoding with CartoCiudad, Redis and Postgres cache) and 3 (school import and `GET /entorno`) are done. Phase 4 (more layers) is next. See [docs/SEGUIMIENTO.md](docs/SEGUIMIENTO.md) for the full roadmap and progress.
 
 ## Quick start
 
@@ -23,12 +23,16 @@ uvicorn app.main:app --reload
 
 The database URL is read from `DATABASE_URL` (default: `postgresql+psycopg://entorno:entorno@localhost:5432/entorno`). The default credentials are for local development only.
 
-To run the full stack in containers: `docker compose up -d` starts the API, PostGIS and Redis. The import worker lives in the `worker` profile until Phase 3 (see [ADR 0004](docs/decisiones/0004-worker-compose-en-perfil.md)).
+To run the full stack in containers: `docker compose up -d` starts the API, the import worker, PostGIS and Redis.
+
+To load the school layer (CC BY 4.0, see [docs/CAPAS.md](docs/CAPAS.md)): `python -m app.workers.encolar` enqueues the import in the worker. The import is idempotent: running it again updates rows instead of duplicating them.
 
 ## Documentation
 
 - [CONTRIBUTING.md](CONTRIBUTING.md): TDD workflow and commands.
 - [docs/DATOS.md](docs/DATOS.md): data model and the spatial query.
+- [docs/GEOCODIFICACION.md](docs/GEOCODIFICACION.md): geocoding flow, classification rules and error map.
+- [docs/CAPAS.md](docs/CAPAS.md): data sources, licences and categories included or excluded.
 - [docs/decisiones/](docs/decisiones/): architecture decision records (ADRs).
 
 Project documentation is written in Spanish.
@@ -36,9 +40,9 @@ Project documentation is written in Spanish.
 ## Scope (MVP)
 
 - Input: an address in the city of Madrid.
-- One layer: municipal educational facilities.
+- One layer: schools (public, state-subsidised and private), see [docs/CAPAS.md](docs/CAPAS.md). This differs from the earlier «municipal» wording; scope to be confirmed.
 - Fixed search radii (500 m and 1 km).
-- Endpoint `GET /entorno?direccion=...` (planned for Phase 3).
+- Endpoint `GET /entorno?direccion=...`: equipamientos within 500 m and 1 km, grouped by category, each with its source, licence and download date.
 
 ## Principles
 

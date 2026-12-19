@@ -4,7 +4,8 @@ from alembic import context
 from sqlalchemy import create_engine, pool
 
 from app.config import get_settings
-from app.models.equipamiento import Base
+from app.models.base import Base
+from app.models.geocode_cache import GeocodeCache  # noqa: F401 - registra la tabla en metadata
 
 configuracion = context.config
 
