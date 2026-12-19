@@ -106,7 +106,7 @@ Prompt de la fase: [docs/fases/F5-endurecimiento-aws.md](fases/F5-endurecimiento
 ## Decisiones abiertas
 - Catálogo y licencia de la capa de colegios: resueltos (CC BY 4.0, dataset 300614-0; ver [CAPAS](CAPAS.md)). Abiertos para las capas de la Fase 4.
 - Alcance de «colegios»: la capa incluye colegios públicos y concertados/privados (`ColegiosPublicos` + `ColegiosPrivadosConcertados`), no solo municipales. Pendiente de confirmar con el usuario.
-- Worker de Compose: en perfil `worker` hasta que exista `app.workers.importar` y `arq` en dependencias (Fase 3, [ADR 0004](decisiones/0004-worker-compose-en-perfil.md)).
+- Worker de Compose: resuelto en la Fase 3. `app.workers.importar` y `arq` existen, así que el worker ya no va en perfil ([ADR 0004](decisiones/0004-worker-compose-en-perfil.md), superada).
 - CI en remoto sin validar: pendiente de un push o PR autorizado. Desde la Fase 3 necesita dos servicios, `postgis` (Fase 1) y `redis` (el test e2e de `/entorno` usa Redis real en `/15`).
 - Empaquetado (regresión de Fase 1, corregida en Fase 2): `pip install -e` fallaba por la detección de paquetes en layout plano (`app` y `migrations` a la vez). Se fija `[tool.setuptools.packages.find] include = ["app*"]`. Verificado con instalación editable y `docker compose build api`; el CI remoto sigue sin validar.
 - Tests de integración: comparten la base de datos local, así que cada test borra solo sus claves dentro de su transacción. No ejecutar la API contra la base de tests sin limpiar después.
