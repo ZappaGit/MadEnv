@@ -9,8 +9,8 @@ from sqlalchemy import Engine, delete, func, select
 from sqlalchemy.orm import Session
 
 from app.models.equipamiento import Equipamiento
-from app.services.capas import CapaFuente
-from app.workers.importar import WorkerSettings, importar_capa, importar_centros_educativos
+from app.services.capas import CAPA_CENTROS_EDUCATIVOS, CapaFuente
+from app.workers.importar import WorkerSettings, importar_capa, importar_capa_por_clave
 
 pytestmark = pytest.mark.integration
 
@@ -22,6 +22,7 @@ CAPA_PRUEBA = CapaFuente(
     fuente="test-worker-importar",
     licencia="CC BY 4.0",
     url_descarga=URL_MUESTRA,
+    categorias=CAPA_CENTROS_EDUCATIVOS.categorias,
 )
 
 
@@ -93,4 +94,4 @@ def test_importar_capa_no_escribe_nada_si_la_descarga_falla(
 
 def test_worker_registra_el_trabajo_de_centros_educativos():
     # Arrange / Act / Assert
-    assert importar_centros_educativos in WorkerSettings.functions
+    assert importar_capa_por_clave in WorkerSettings.functions

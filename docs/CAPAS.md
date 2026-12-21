@@ -20,7 +20,7 @@ Cada elemento devuelto por la API lleva `fuente`, `licencia` y `descargado_en`, 
 
 ### Categorías incluidas
 
-Un solo punto de cambio: el diccionario `CATEGORIAS_INCLUIDAS` en `app/services/normalizer.py`. Para añadir un tipo de centro basta con añadir su URI.
+Un solo punto de cambio: el mapa `categorias` de `CAPA_CENTROS_EDUCATIVOS` en `app/services/capas.py`. Para añadir un tipo de centro basta con añadir su URI a ese mapa.
 
 | URI de categoría (sufijo) | Categoría interna | Incluida |
 |---|---|---|
@@ -29,7 +29,7 @@ Un solo punto de cambio: el diccionario `CATEGORIAS_INCLUIDAS` en `app/services/
 
 ### Categorías excluidas en la carga de 2026-12-19
 
-Estas entradas se descartan, con su motivo contado, y no entran en la base. Para incluirlas, añadir su URI en `CATEGORIAS_INCLUIDAS`.
+Estas entradas se descartan, con su motivo contado, y no entran en la base. Para incluirlas, añadir su URI al mapa `categorias` de `CAPA_CENTROS_EDUCATIVOS`.
 
 | Categoría de origen | Entradas |
 |---|---|
@@ -89,6 +89,19 @@ python -m app.workers.encolar             # encola la importación en el worker
 
 La importación es idempotente: se hace `INSERT … ON CONFLICT (fuente, id_externo) DO UPDATE`. Reimportar la misma carga no duplica filas y actualiza los nombres y fechas que hayan cambiado en el origen.
 
-## Capas previstas
+## Capas de la fase 4
 
-Las capas de la fase 4 (centros de salud, zonas verdes, POIs y transporte) se documentarán aquí cuando se confirme su catálogo y su licencia.
+Cada capa tiene su ficha en [docs/capas/](capas/) con origen, campos, licencia, frecuencia y recuentos del feed. La clave de cada capa es la que usa `python -m app.workers.encolar <clave>` y el registro `CAPAS` de `app/services/capas.py`.
+
+| Clave | Categorías internas | Catálogo | Licencia | Ficha |
+|---|---|---|---|---|
+| `centros_salud` | `centro_salud` | 212769-0 | CC BY 4.0 | [centros-salud](capas/centros-salud.md) |
+| `zonas_verdes` | `zona_verde` | 200761-0 | CC BY 4.0 | [zonas-verdes](capas/zonas-verdes.md) |
+| `pois` | `museo`, `monumento` | 201132-0 | CC BY 4.0 | [pois](capas/pois.md) |
+| `estaciones_bicimad` | `estacion_bicimad` | 208327-0 | CC BY 4.0 | [estaciones-bicimad](capas/estaciones-bicimad.md) |
+| `aparcabicis` | `aparcabicis` | 205099-0 | CC BY 4.0 | [aparcabicis](capas/aparcabicis.md) |
+| `biciparks_emt` | `bicipark_emt` | EMT 526874-0 | EMT (atribución) | [biciparks-emt](capas/biciparks-emt.md) |
+| `paradas_emt` | `parada_emt` | EMT 900023-0 | EMT (atribución) | [paradas-emt](capas/paradas-emt.md) |
+| `aparcamientos_emt` | `aparcamiento_emt` | EMT 900033-0 | EMT (atribución) | [aparcamientos-emt](capas/aparcamientos-emt.md) |
+
+**Transporte (tarea 4.4).** Se importan BiciMAD, aparcabicis municipales, biciparks de EMT y paradas de EMT. Pendiente: Metro y Cercanías. No están en datos.madrid.es; el CRTM publica datos con una licencia de compartir igual que aún no está confirmada para este uso. Las fuentes EMT se publican con atribución obligatoria: ver cada ficha.

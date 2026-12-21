@@ -11,6 +11,9 @@ class Settings(BaseSettings):
 
     database_url: str = URL_BASE_DATOS_LOCAL
     redis_url: str = URL_REDIS_LOCAL
+    # Peticiones por clave de API y ventana fija en segundos (ADR 0009).
+    limite_peticiones: int = 60
+    ventana_limite_s: int = 60
 
 
 @lru_cache

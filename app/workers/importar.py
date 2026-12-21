@@ -9,18 +9,20 @@ from sqlalchemy.orm import Session
 
 from app.config import get_settings
 from app.db import get_engine
-from app.services.capas import CAPA_CENTROS_EDUCATIVOS, CapaFuente
+from app.services.capas import CAPAS, CapaFuente
 from app.services.importacion import ResumenImportacion, importar_contenido
 
 logger = logging.getLogger(__name__)
 
 TIMEOUT_DESCARGA_S = 60.0
-NOMBRE_TRABAJO_CENTROS = "importar_centros_educativos"
+NOMBRE_TRABAJO_IMPORTAR = "importar_capa_por_clave"
 
 
-async def importar_centros_educativos(ctx: dict[str, Any]) -> dict[str, Any]:
-    """Trabajo de arq: descarga la capa de centros educativos y la importa de forma idempotente."""
-    return await importar_capa(CAPA_CENTROS_EDUCATIVOS)
+async def importar_capa_por_clave(ctx: dict[str, Any], clave: str) -> dict[str, Any]:
+    """Trabajo de arq: descarga una capa del catálogo y la importa de forma idempotente."""
+    if clave not in CAPAS:
+        raise ValueError(f"Capa desconocida: {clave}")
+    return await importar_capa(CAPAS[clave])
 
 
 async def importar_capa(capa: CapaFuente) -> dict[str, Any]:
@@ -59,5 +61,5 @@ def _a_dict(resumen: ResumenImportacion, descargado_en: datetime) -> dict[str, A
 
 
 class WorkerSettings:
-    functions = [importar_centros_educativos]
+    functions = [importar_capa_por_clave]
     redis_settings = RedisSettings.from_dsn(get_settings().redis_url)

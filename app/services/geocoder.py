@@ -48,6 +48,8 @@ class CandidatoSugerido:
 class ErrorGeocodificacion(Exception):
     codigo: str = "error_geocodificacion"
     estado_http: int = 422
+    # Todo error lleva sugerencia: un agente debe poder actuar sin adivinar qué hacer.
+    sugerencia_por_defecto: str = "Revise la dirección y vuelva a intentarlo."
 
     def __init__(
         self,
@@ -57,28 +59,34 @@ class ErrorGeocodificacion(Exception):
     ) -> None:
         super().__init__(mensaje)
         self.mensaje = mensaje
-        self.sugerencia = sugerencia
+        self.sugerencia = sugerencia or self.sugerencia_por_defecto
         self.candidatos = candidatos
 
 
 class DireccionNoEncontrada(ErrorGeocodificacion):
     codigo = "direccion_no_encontrada"
     estado_http = 422
+    sugerencia_por_defecto = "Revise la escritura de la vía y el número."
 
 
 class FueraDeMadrid(ErrorGeocodificacion):
     codigo = "fuera_de_madrid"
     estado_http = 422
+    sugerencia_por_defecto = (
+        "Indique una dirección del municipio de Madrid; otros municipios no están disponibles."
+    )
 
 
 class DireccionAmbigua(ErrorGeocodificacion):
     codigo = "direccion_ambigua"
     estado_http = 422
+    sugerencia_por_defecto = "Indique el número de portal o elija una de las direcciones sugeridas."
 
 
 class ErrorProveedor(ErrorGeocodificacion):
     codigo = "proveedor_no_disponible"
     estado_http = 502
+    sugerencia_por_defecto = "El servicio de direcciones no responde. Reintente en unos minutos."
 
 
 class CacheGeocodificacion(Protocol):

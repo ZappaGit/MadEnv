@@ -11,6 +11,7 @@ from fastapi.testclient import TestClient
 from sqlalchemy.orm import Session
 
 from app.api.entorno import EntornoRespuesta
+from app.api.seguridad import exigir_clave_api
 from app.db import get_session
 from app.main import app
 from app.services.cache_geocodificacion import obtener_cache
@@ -57,13 +58,14 @@ def respuesta_con_portal_en(lat: float, lon: float) -> list[dict[str, Any]]:
 
 @pytest.fixture
 def colegio_de_la_muestra() -> EquipamientoNormalizado:
-    return normalizar_feed(MUESTRA).equipamientos[0]
+    return normalizar_feed(MUESTRA, CAPA_CENTROS_EDUCATIVOS.categorias).equipamientos[0]
 
 
 @pytest.fixture
 def cliente_api(session: Session) -> Iterator[TestClient]:
     importar_contenido(session, MUESTRA, CAPA_CENTROS_EDUCATIVOS, DESCARGADO_EN)
     app.dependency_overrides[get_session] = lambda: session
+    app.dependency_overrides[exigir_clave_api] = lambda: None
     app.dependency_overrides[obtener_cache] = CacheEnMemoria
     with TestClient(app) as cliente:
         yield cliente

@@ -7,6 +7,7 @@ from sqlalchemy import func, select, text
 from sqlalchemy.orm import Session
 
 from app.models.equipamiento import Equipamiento
+from app.services.capas import CAPA_CENTROS_EDUCATIVOS
 from app.services.importacion import importar
 from app.services.normalizer import normalizar_feed
 
@@ -21,7 +22,10 @@ TOTAL_COLEGIOS_MUESTRA = 10
 
 
 def equipamientos_de_la_muestra():
-    return normalizar_feed((CARPETA_CAPAS / "centros_educativos_muestra.xml").read_bytes())
+    return normalizar_feed(
+        (CARPETA_CAPAS / "centros_educativos_muestra.xml").read_bytes(),
+        CAPA_CENTROS_EDUCATIVOS.categorias,
+    )
 
 
 def contar_filas(session: Session) -> int:

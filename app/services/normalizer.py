@@ -1,5 +1,6 @@
 import math
 from collections import Counter
+from collections.abc import Iterable, Mapping
 from dataclasses import dataclass
 from xml.etree.ElementTree import Element, ParseError
 
@@ -8,14 +9,6 @@ from defusedxml.common import DefusedXmlException
 
 ESPACIO_ATOM = "{http://www.w3.org/2005/Atom}"
 ESPACIO_GEO = "{http://www.w3.org/2003/01/geo/wgs84_pos#}"
-
-URI_CATEGORIAS_CENTROS = "https://datos.madrid.es/egob/kos/entidadesYorganismos/CentrosEducacion/"
-# Única fuente de verdad de qué entradas entran en la capa y con qué categoría interna.
-# Para ampliar la capa basta con añadir aquí una URI (ver docs/CAPAS.md).
-CATEGORIAS_INCLUIDAS: dict[str, str] = {
-    f"{URI_CATEGORIAS_CENTROS}ColegiosPublicos": "colegio",
-    f"{URI_CATEGORIAS_CENTROS}ColegiosPrivadosConcertados": "colegio",
-}
 
 # Caja envolvente de la Comunidad de Madrid con margen: sirve para detectar coordenadas
 # vacías, cero o intercambiadas, no para decidir si un centro es "de Madrid" municipal.
@@ -47,9 +40,10 @@ class ResultadoNormalizacion:
     descartados: dict[str, int]
 
 
-def normalizar_feed(contenido: bytes) -> ResultadoNormalizacion:
-    """Convierte un feed Atom de centros en equipamientos listos para importar.
+def normalizar_feed(contenido: bytes, categorias: Mapping[str, str]) -> ResultadoNormalizacion:
+    """Convierte un feed Atom de una capa en equipamientos listos para importar.
 
+    `categorias` decide qué entradas entran y con qué categoría interna (ver CapaFuente).
     Cada entrada descartada se cuenta por motivo: nada desaparece en silencio.
     """
     raiz = _parsear(contenido)
@@ -57,7 +51,7 @@ def normalizar_feed(contenido: bytes) -> ResultadoNormalizacion:
     ids_vistos: set[str] = set()
     equipamientos: list[EquipamientoNormalizado] = []
     for entrada in raiz.findall(f"{ESPACIO_ATOM}entry"):
-        resultado = _normalizar_entrada(entrada)
+        resultado = _normalizar_entrada(entrada, categorias)
         if isinstance(resultado, str):
             descartados[resultado] += 1
         elif resultado.id_externo in ids_vistos:
@@ -76,13 +70,13 @@ def _parsear(contenido: bytes) -> Element:
         raise ValueError("El contenido no es un feed Atom válido.") from error
 
 
-def _normalizar_entrada(entrada: Element) -> EquipamientoNormalizado | str:
-    categorias = [c.get("term", "") for c in entrada.findall(f"{ESPACIO_ATOM}category")]
-    if not categorias:
+def _normalizar_entrada(
+    entrada: Element, categorias: Mapping[str, str]
+) -> EquipamientoNormalizado | str:
+    uris = [c.get("term", "") for c in entrada.findall(f"{ESPACIO_ATOM}category")]
+    if not uris:
         return MOTIVO_SIN_CATEGORIA
-    categoria = next(
-        (CATEGORIAS_INCLUIDAS[c] for c in categorias if c in CATEGORIAS_INCLUIDAS), None
-    )
+    categoria = next((categorias[uri] for uri in uris if uri in categorias), None)
     if categoria is None:
         return MOTIVO_CATEGORIA_NO_INCLUIDA
     nombre = _texto(entrada, f"{ESPACIO_ATOM}title")
@@ -130,3 +124,44 @@ def _numero(texto: str) -> float | None:
     except ValueError:
         return None
     return valor if math.isfinite(valor) else None
+
+
+def coordenadas_validas(lat: float, lon: float) -> bool:
+    """Finitas y dentro de la caja de la Comunidad de Madrid (ver LAT/LON_*_VALIDA)."""
+    return (
+        math.isfinite(lat)
+        and math.isfinite(lon)
+        and LAT_MINIMA_VALIDA <= lat <= LAT_MAXIMA_VALIDA
+        and LON_MINIMA_VALIDA <= lon <= LON_MAXIMA_VALIDA
+    )
+
+
+def construir_equipamiento(
+    categoria: str, id_externo: str, nombre: str, lat: float, lon: float
+) -> EquipamientoNormalizado | str:
+    """Valida los campos comunes de cualquier formato y devuelve el equipamiento o el motivo."""
+    if not nombre:
+        return MOTIVO_SIN_NOMBRE
+    if not id_externo:
+        return MOTIVO_SIN_ID
+    if not coordenadas_validas(lat, lon):
+        return MOTIVO_COORDENADAS_NO_VALIDAS
+    return EquipamientoNormalizado(
+        id_externo=id_externo, categoria=categoria, nombre=nombre, lat=lat, lon=lon
+    )
+
+
+def acumular(resultados: Iterable[EquipamientoNormalizado | str]) -> ResultadoNormalizacion:
+    """Une resultados por entrada: cuenta los descartes por motivo y quita los id repetidos."""
+    descartados: Counter[str] = Counter()
+    ids_vistos: set[str] = set()
+    equipamientos: list[EquipamientoNormalizado] = []
+    for resultado in resultados:
+        if isinstance(resultado, str):
+            descartados[resultado] += 1
+        elif resultado.id_externo in ids_vistos:
+            descartados[MOTIVO_DUPLICADO] += 1
+        else:
+            ids_vistos.add(resultado.id_externo)
+            equipamientos.append(resultado)
+    return ResultadoNormalizacion(equipamientos=equipamientos, descartados=dict(descartados))

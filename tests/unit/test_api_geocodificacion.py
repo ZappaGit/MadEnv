@@ -8,6 +8,7 @@ import pytest
 import respx
 from fastapi.testclient import TestClient
 
+from app.api.seguridad import exigir_clave_api
 from app.main import app
 from app.services.cache_geocodificacion import obtener_cache
 from app.services.geocoder import URL_CARTOCIUDAD_CANDIDATES, Coordenadas
@@ -32,6 +33,7 @@ class CacheEnMemoria:
 
 @pytest.fixture
 def cliente_api() -> Iterator[TestClient]:
+    app.dependency_overrides[exigir_clave_api] = lambda: None
     app.dependency_overrides[obtener_cache] = CacheEnMemoria
     with TestClient(app) as cliente:
         yield cliente

@@ -4,6 +4,7 @@ import pytest
 from fastapi.testclient import TestClient
 
 from app.api.errores import ErrorRespuesta
+from app.api.seguridad import exigir_clave_api
 from app.db import get_session
 from app.main import app
 from app.services.cache_geocodificacion import obtener_cache
@@ -24,6 +25,7 @@ class CacheNula:
 def cliente_sin_base_de_datos() -> Iterator[TestClient]:
     # La validación de parámetros ocurre antes de tocar la base: no hace falta PostGIS aquí.
     app.dependency_overrides[get_session] = lambda: None
+    app.dependency_overrides[exigir_clave_api] = lambda: None
     app.dependency_overrides[obtener_cache] = CacheNula
     with TestClient(app) as cliente:
         yield cliente

@@ -1,0 +1,4 @@
+﻿id;name;address;long;lat;city;zip_code;total_places;enabled
+67;Bicipark Villa de Paris;Calle de Orellana, 23, 21;-3.693698;40.425608;Madrid;28004;10;1
+25;Bicipark Salamanca;Pl. del Marqués de Salamanca;-3.679172;40.430315;Madrid;28006;5;1
+9;Bicipark Recoletos;Paseo de Recoletos, 2;-3.692245;40.420354;Madrid;28001;10;0

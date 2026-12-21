@@ -5,12 +5,14 @@ from sqlalchemy import create_engine, pool
 
 from app.config import get_settings
 from app.models.base import Base
+from app.models.clave_api import ClaveApi  # noqa: F401 - registra la tabla en metadata
 from app.models.geocode_cache import GeocodeCache  # noqa: F401 - registra la tabla en metadata
 
 configuracion = context.config
 
 if configuracion.config_file_name is not None:
-    fileConfig(configuracion.config_file_name)
+    # Sin disable_existing_loggers=False, migrar silencia los loggers de la app que ya existen.
+    fileConfig(configuracion.config_file_name, disable_existing_loggers=False)
 
 target_metadata = Base.metadata
 

@@ -3,6 +3,7 @@ from pathlib import Path
 
 import pytest
 
+from app.services.capas import CAPA_CENTROS_EDUCATIVOS
 from app.services.normalizer import (
     MOTIVO_CATEGORIA_NO_INCLUIDA,
     MOTIVO_COORDENADAS_NO_VALIDAS,
@@ -16,6 +17,7 @@ CARPETA_CAPAS = Path(__file__).resolve().parents[1] / "fixtures" / "capas"
 MUESTRA = (CARPETA_CAPAS / "centros_educativos_muestra.xml").read_bytes()
 BLOQUES_MUESTRA = re.findall(rb"<entry>.*?</entry>", MUESTRA, flags=re.S)
 PRIMER_PUBLICO = BLOQUES_MUESTRA[0]
+CATEGORIAS_COLEGIOS = CAPA_CENTROS_EDUCATIVOS.categorias
 
 
 def feed_con_entradas(*entradas: bytes) -> bytes:
@@ -25,7 +27,7 @@ def feed_con_entradas(*entradas: bytes) -> bytes:
 
 def test_normalizar_feed_conserva_solo_colegios_de_la_muestra_real():
     # Arrange / Act
-    resultado = normalizar_feed(MUESTRA)
+    resultado = normalizar_feed(MUESTRA, CATEGORIAS_COLEGIOS)
 
     # Assert
     assert len(resultado.equipamientos) == 10
@@ -34,7 +36,7 @@ def test_normalizar_feed_conserva_solo_colegios_de_la_muestra_real():
 
 def test_normalizar_feed_cuenta_cada_entrada_descartada_por_motivo():
     # Arrange / Act
-    resultado = normalizar_feed(MUESTRA)
+    resultado = normalizar_feed(MUESTRA, CATEGORIAS_COLEGIOS)
 
     # Assert
     assert resultado.descartados == {
@@ -45,7 +47,9 @@ def test_normalizar_feed_cuenta_cada_entrada_descartada_por_motivo():
 
 def test_normalizar_feed_toma_id_nombre_y_coordenadas_de_la_entrada():
     # Arrange / Act
-    primero = normalizar_feed(feed_con_entradas(PRIMER_PUBLICO)).equipamientos[0]
+    primero = normalizar_feed(feed_con_entradas(PRIMER_PUBLICO), CATEGORIAS_COLEGIOS).equipamientos[
+        0
+    ]
 
     # Assert
     assert primero.id_externo == "176850"
@@ -59,7 +63,7 @@ def test_normalizar_feed_descarta_la_segunda_aparicion_de_un_id_duplicado():
     contenido = feed_con_entradas(PRIMER_PUBLICO, PRIMER_PUBLICO)
 
     # Act
-    resultado = normalizar_feed(contenido)
+    resultado = normalizar_feed(contenido, CATEGORIAS_COLEGIOS)
 
     # Assert
     assert len(resultado.equipamientos) == 1
@@ -95,7 +99,7 @@ def test_normalizar_feed_descarta_entradas_con_campos_invalidos(
     entrada_rota = PRIMER_PUBLICO.replace(antes, despues)
 
     # Act
-    resultado = normalizar_feed(feed_con_entradas(entrada_rota))
+    resultado = normalizar_feed(feed_con_entradas(entrada_rota), CATEGORIAS_COLEGIOS)
 
     # Assert
     assert resultado.equipamientos == []
@@ -108,7 +112,7 @@ def test_normalizar_feed_lanza_error_si_el_contenido_no_es_xml():
 
     # Act / Assert
     with pytest.raises(ValueError):
-        normalizar_feed(contenido)
+        normalizar_feed(contenido, CATEGORIAS_COLEGIOS)
 
 
 def test_normalizar_feed_rechaza_xml_con_entidades_externas():
@@ -120,4 +124,4 @@ def test_normalizar_feed_rechaza_xml_con_entidades_externas():
 
     # Act / Assert
     with pytest.raises(ValueError):
-        normalizar_feed(contenido)
+        normalizar_feed(contenido, CATEGORIAS_COLEGIOS)

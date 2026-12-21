@@ -1,0 +1,11 @@
+
+line,dateIni,dateEnd,label,nameTo,nameFrom,parada,secuencia,sentido,distancia,descparada,descpostal,posX,posY
+001,2026-12-15,2999-12-31 23:59:59,1,PLAZA DE CRISTO REY,PROSPERIDAD,4514,1,1,0,Cristo Rey                                        ,"Isaac Peral, frente al Nº 40.                          ",439221.0,4476870.0
+001,2026-12-15,2999-12-31 23:59:59,1,PLAZA DE CRISTO REY,PROSPERIDAD,2304,25,1,7132,Plaza San Cayetano                                ,Pza. de San Cayetano con C/ Eraso                      ,443263.0,4476397.0
+001,2026-12-15,2999-12-31 23:59:59,1,PLAZA DE CRISTO REY,PROSPERIDAD,716,2,2,169,Cartagena-López de Hoyos                          ,"Cartagena, 131                                         ",442796.0,4477297.0
+001,2026-12-15,2999-12-31 23:59:59,1,PLAZA DE CRISTO REY,PROSPERIDAD,2307,5,2,1304,Plaza San Cayetano                                ,Pza. de San Cayetano con C/ Azcona                     ,443236.0,4476342.0
+001,2026-12-15,2999-12-31 23:59:59,1,PLAZA DE CRISTO REY,PROSPERIDAD,4514,30,2,8776,Cristo Rey                                        ,"Isaac Peral, frente al Nº 40.                          ",439221.0,4476870.0
+044,2026-05-21,2999-12-31 23:59:59,44,PLAZA DEL CALLAO,MARQUES DE VIANA,4514,17,2,4449,Cristo Rey                                        ,"Isaac Peral, frente al Nº 40.                          ",439221.0,4476870.0
+069,2026-06-22,2999-12-31 23:59:59,C2,CIRCULAR 2,,4514,10,1,2674,Cristo Rey                                        ,"Isaac Peral, frente al Nº 40.                          ",439221.0,4476870.0
+082,2026-11-26,2999-12-31 23:59:59,82,MONCLOA,PITIS,4514,34,2,10793,Cristo Rey                                        ,"Isaac Peral, frente al Nº 40.                          ",439221.0,4476870.0
+132,2026-04-07,2999-12-31 23:59:59,132,MONCLOA,HOSPITAL LA PAZ,4514,38,2,10203,Cristo Rey                                        ,"Isaac Peral, frente al Nº 40.                          ",439221.0,4476870.0

@@ -1,0 +1,120 @@
+{
+ "type": "FeatureCollection",
+ "name": "aparcamientos_emt_muestra",
+ "features": [
+  {
+   "type": "Feature",
+   "properties": {
+    "id": 5,
+    "name": "Nuestra Señora del Recuerdo",
+    "address": "c/ Hiedra, 26",
+    "areaCode": "28036 ",
+    "email": "aparcamientos@emtmadrid.es",
+    "URLIcono": "https://servicios.emtmadrid.es:8443/InfoParking/iconos/IconosCuadradosPico/aparcamiento_elec_p.png",
+    "long": "-3.679160",
+    "lat": "40.472181",
+    "state": "España",
+    "town": "Madrid",
+    "isEmtParking": "Y",
+    "Plazas_standard": 902,
+    "Plazas_PMR": 12,
+    "Rotacion": "Y",
+    "Residentes": "N",
+    "Mixto": "N",
+    "Disuasorio": "Y",
+    "HUBS": "N"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -3.67916,
+     40.472181
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": 7,
+    "name": "Avenida de Portugal",
+    "address": "Avda. de Portugal, s/n. Frente al nº 51",
+    "areaCode": "28011 ",
+    "email": "aparcamientos@emtmadrid.es",
+    "URLIcono": "https://servicios.emtmadrid.es:8443/InfoParking/iconos/IconosCuadradosPico/aparcamiento_elec_p.png",
+    "long": "-3.727515",
+    "lat": "40.415415",
+    "state": "España",
+    "town": "Madrid",
+    "isEmtParking": "Y",
+    "Plazas_standard": 435,
+    "Plazas_PMR": 14,
+    "Rotacion": "Y",
+    "Residentes": "N",
+    "Mixto": "N",
+    "Disuasorio": "Y",
+    "HUBS": "N"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -3.727515,
+     40.415415
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": 9,
+    "name": "Paseo de Recoletos",
+    "address": "Paseo de Recoletos, 4",
+    "areaCode": "28001 ",
+    "email": "aparcamientos@emtmadrid.es",
+    "URLIcono": "https://servicios.emtmadrid.es:8443/InfoParking/iconos/IconosCuadradosPico/aparcamiento_p.png",
+    "long": "-3.692164729674",
+    "lat": "40.420692539318",
+    "state": "España",
+    "town": "Madrid",
+    "isEmtParking": "Y",
+    "Plazas_standard": 281,
+    "Plazas_PMR": 8,
+    "Rotacion": "Y",
+    "Residentes": "Y",
+    "Mixto": "Y",
+    "Disuasorio": "N",
+    "HUBS": "N"
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -3.692164729674,
+     40.420692539318
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": 999999,
+    "name": "Aparcamiento sintetico sin geometria",
+    "address": "c/ Almagro, 11",
+    "areaCode": "28010 ",
+    "email": "aparcamientos@emtmadrid.es",
+    "URLIcono": "https://servicios.emtmadrid.es:8443/InfoParking/iconos/IconosCuadradosPico/aparcamiento_p.png",
+    "long": "-3.692950",
+    "lat": "40.430390",
+    "state": "España",
+    "town": "Madrid",
+    "isEmtParking": "Y",
+    "Plazas_standard": 453,
+    "Plazas_PMR": 12,
+    "Rotacion": "Y",
+    "Residentes": "N",
+    "Mixto": "N",
+    "Disuasorio": "N",
+    "HUBS": "N"
+   },
+   "geometry": null
+  }
+ ]
+}

@@ -1,0 +1,98 @@
+{
+ "type": "FeatureCollection",
+ "name": "estaciones_bicimad_muestra",
+ "features": [
+  {
+   "type": "Feature",
+   "properties": {
+    "OBJECTID": 2307,
+    "Activate": 1,
+    "Address": "Metro Sol",
+    "PosicionSTR": "-3.7054098 40.416465000000002",
+    "Name": "1 - Metro Sol",
+    "NoAvailable": "True",
+    "Number": "1",
+    "TotalBases": 23,
+    "POINT_X": "-3.7054098",
+    "POINT_Y": "40.416465000000002",
+    "IT_VIRTUAL": 0
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -3.7054098,
+     40.416465
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "OBJECTID": 1414,
+    "Activate": 1,
+    "Address": "Marqués de la Ensenada",
+    "PosicionSTR": "-3.6921040000000005 40.425403000000003",
+    "Name": "10 - Marqués de la Ensenada",
+    "NoAvailable": "False",
+    "Number": "10",
+    "TotalBases": 23,
+    "POINT_X": "-3.6921040000000005",
+    "POINT_Y": "40.425403000000003",
+    "IT_VIRTUAL": 0
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -3.692104,
+     40.425403
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "OBJECTID": 2079,
+    "Activate": 0,
+    "Address": "Alcala  (acera de tránsito peatonal)",
+    "PosicionSTR": "-3.6096010400000003 40.449103620000002",
+    "Name": "508-old - Alcala  (acera de tránsito peatonal)",
+    "NoAvailable": null,
+    "Number": "508-old",
+    "TotalBases": 0,
+    "POINT_X": "-3.6096010400000003",
+    "POINT_Y": "40.449103620000002",
+    "IT_VIRTUAL": 0
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -3.60960104,
+     40.44910362
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "OBJECTID": 2477,
+    "Activate": 1,
+    "Address": "Parking Recoletos - Estación Virtual",
+    "PosicionSTR": "-3.6923360000000001 40.420470000000002",
+    "Name": "8012 - Parking Recoletos - Estación Virtual",
+    "NoAvailable": "False",
+    "Number": "8012",
+    "TotalBases": 40,
+    "POINT_X": "-3.6923360000000001",
+    "POINT_Y": "40.420470000000002",
+    "IT_VIRTUAL": 1
+   },
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     -3.692336,
+     40.42047
+    ]
+   }
+  }
+ ]
+}
