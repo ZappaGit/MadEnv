@@ -89,6 +89,23 @@ Prompt de la fase: [docs/fases/F4b-agentes-mcp.md](fases/F4b-agentes-mcp.md)
 **Tokens (real / estimado):** — / 0,3 M entrada, 40 k salida
 **Coste AWS:** +0–10 USD/mes
 
+## Fase 4c – Contexto residencial (Catastro)
+
+Prompt de la fase: [docs/fases/F4c-catastro-residencial.md](fases/F4c-catastro-residencial.md)
+
+| # | Tarea | Estado | Fecha |
+|---|---|---|---|
+| 4c.0 | Confirmar licencia, tamaño y calidad del dato (bloqueante, se puede adelantar) | ⬜ | |
+| 4c.1 | Modelo `Edificio` y migración Alembic | ⬜ | |
+| 4c.2 | Normalizador del GML con muestra real | ⬜ | |
+| 4c.3 | Job de importación idempotente | ⬜ | |
+| 4c.4 | Repositorio `resumen_residencial` con PostGIS real | ⬜ | |
+| 4c.5 | Bloque `residencial` en `GET /entorno` | ⬜ | |
+| 4c.6 | Estudio de urbanizaciones y ADR | ⬜ | |
+
+**Tokens (real / estimado):** — / sin estimar
+**Coste AWS:** sin estimar; depende del tamaño medido en 4c.0
+
 ## Fase 5 – Endurecimiento y despliegue en AWS
 
 Prompt de la fase: [docs/fases/F5-endurecimiento-aws.md](fases/F5-endurecimiento-aws.md)
@@ -105,5 +122,7 @@ Prompt de la fase: [docs/fases/F5-endurecimiento-aws.md](fases/F5-endurecimiento
 
 ## Decisiones abiertas
 - Catálogo exacto de capas y licencia (bloquea Fase 3).
+- Licencia de Catastro y calidad de `numberOfDwellings` (bloquea la importación de la Fase 4c, [ADR 0005](decisiones/0005-catastro-en-madenv.md)).
+- Qué cuenta como urbanización y cómo cubrir la búsqueda por urbanización que promete el README, sin fase asignada (la tarea 4c.6 estudia solo la definición).
 - Worker de Compose: en perfil `worker` hasta que exista `app.workers.importar` y `arq` en dependencias (Fase 3, [ADR 0004](decisiones/0004-worker-compose-en-perfil.md)).
 - CI en remoto (GitHub Actions) sin validar: pendiente de un push autorizado.
