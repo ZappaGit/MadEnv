@@ -42,11 +42,11 @@ Prompt de la fase: [docs/fases/F2-geocodificacion.md](fases/F2-geocodificacion.m
 
 | # | Tarea | Estado | Fecha |
 |---|---|---|---|
-| 2.1 | Cliente CartoCiudad con fixtures | ⬜ | |
-| 2.2 | Caché persistente y Redis | ⬜ | |
-| 2.3 | Mapa de errores 422/502 | ⬜ | |
+| 2.1 | Cliente CartoCiudad con fixtures reales y coincidencia exacta ([ADR 0006](decisiones/0006-coincidencia-exacta-geocodificacion.md)) | ✅ | 2026-12-28 |
+| 2.2 | Caché persistente y Redis. Segunda llamada verificada sin petición HTTP | ✅ | 2026-12-28 |
+| 2.3 | Mapa de errores 422/502 en `GET /geocodificar` ([GEOCODIFICACION.md](GEOCODIFICACION.md)) | ✅ | 2026-12-28 |
 
-**Tokens (real / estimado):** — / 0,4 M entrada, 50 k salida
+**Tokens (real / estimado):** sin medir / 0,4 M entrada, 50 k salida
 **Coste AWS:** 0
 
 ## Fase 3 – Importación de colegios y endpoint MVP
@@ -123,6 +123,7 @@ Prompt de la fase: [docs/fases/F5-endurecimiento-aws.md](fases/F5-endurecimiento
 
 ## Decisiones abiertas
 - Catálogo exacto de capas y licencia (bloquea Fase 3).
+- Caché de geocodificación: guarda la dirección tal como se escribe, incluidos piso y puerta. Decidir antes de publicar el servicio.
 - Licencia de Catastro y calidad de `numberOfDwellings` (bloquea la importación de la Fase 4c, [ADR 0005](decisiones/0005-catastro-en-madenv.md)).
 - Qué cuenta como urbanización y cómo cubrir la búsqueda por urbanización que promete el README, sin fase asignada (la tarea 4c.6 estudia solo la definición).
 - Worker de Compose: en perfil `worker` hasta que exista `app.workers.importar` y `arq` en dependencias (Fase 3, [ADR 0004](decisiones/0004-worker-compose-en-perfil.md)).

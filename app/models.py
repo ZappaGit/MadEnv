@@ -1,7 +1,7 @@
 from datetime import datetime
 
 from geoalchemy2 import Geography, WKBElement
-from sqlalchemy import DateTime, Index, Text
+from sqlalchemy import DateTime, Index, Text, func
 from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column
 
 
@@ -23,3 +23,17 @@ class Equipamiento(Base):
     fuente: Mapped[str] = mapped_column(Text)
     licencia: Mapped[str] = mapped_column(Text)
     descargado_en: Mapped[datetime] = mapped_column(DateTime(timezone=True))
+
+
+class GeocodeCache(Base):
+    """Direcciones ya resueltas, para no repetir llamadas a CartoCiudad."""
+
+    __tablename__ = "geocode_cache"
+
+    clave: Mapped[str] = mapped_column(Text, primary_key=True)
+    direccion: Mapped[str] = mapped_column(Text)
+    lat: Mapped[float]
+    lon: Mapped[float]
+    actualizado_en: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), server_default=func.now()
+    )

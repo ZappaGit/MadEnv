@@ -1,0 +1,26 @@
+[
+  {
+    "id": "28007",
+    "province": "Madrid",
+    "provinceCode": "28",
+    "comunidadAutonoma": "Comunidad de Madrid",
+    "comunidadAutonomaCode": "13",
+    "muni": "Alcorcón",
+    "muniCode": "28007",
+    "type": "Municipio",
+    "address": "Alcorcón, Madrid",
+    "postalCode": null,
+    "poblacion": null,
+    "geom": null,
+    "tip_via": null,
+    "lat": 0.0,
+    "lng": 0.0,
+    "portalNumber": null,
+    "noNumber": null,
+    "stateMsg": "",
+    "extension": null,
+    "state": 0,
+    "countryCode": "011",
+    "refCatastral": null
+  }
+]

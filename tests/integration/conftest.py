@@ -5,10 +5,12 @@ from uuid import uuid4
 import pytest
 from alembic import command
 from alembic.config import Config
+from redis import Redis
 from sqlalchemy import URL, Engine, create_engine, make_url, text
-from sqlalchemy.orm import Session
+from sqlalchemy.orm import Session, sessionmaker
 
 from app.config import Settings
+from app.repositories.geocode_cache import CacheGeocodificacion, crear_redis
 
 RAIZ = Path(__file__).resolve().parents[2]
 
@@ -58,3 +60,32 @@ def sesion(engine: Engine) -> Iterator[Session]:
     with Session(engine) as sesion:
         yield sesion
         sesion.rollback()
+
+
+@pytest.fixture
+def sesiones(engine: Engine) -> Iterator[sessionmaker[Session]]:
+    yield sessionmaker(engine)
+    with engine.begin() as conexion:
+        conexion.execute(text("TRUNCATE geocode_cache"))
+
+
+@pytest.fixture
+def redis() -> Iterator[Redis]:
+    with crear_redis(Settings().redis_url) as cliente:
+        yield cliente
+
+
+@pytest.fixture
+def prefijo(redis: Redis) -> Iterator[str]:
+    """Prefijo propio de cada test: no toca otras claves del Redis local."""
+    prefijo = f"test:{uuid4().hex}:"
+    yield prefijo
+    for clave in redis.scan_iter(f"{prefijo}*"):
+        redis.delete(clave)
+
+
+@pytest.fixture
+def cache(
+    sesiones: sessionmaker[Session], redis: Redis, prefijo: str
+) -> CacheGeocodificacion:
+    return CacheGeocodificacion(sesiones, redis, prefijo=prefijo)
