@@ -26,8 +26,8 @@ Reglas:
 ```
 
 ## Criterio de cierre
-- [ ] Tests unitarios e integración en verde contra PostGIS real.
-- [ ] Migración Alembic aplicable y reversible.
-- [ ] Índice GIST presente (comprobado con `\d equipamientos`).
-- [ ] `docs/DATOS.md` creado.
-- [ ] `docs/SEGUIMIENTO.md` actualizado.
+- [x] Tests unitarios e integración en verde contra PostGIS real.
+- [x] Migración Alembic aplicable y reversible.
+- [x] Índice GIST presente (comprobado con `\d equipamientos`).
+- [x] `docs/DATOS.md` creado.
+- [x] `docs/SEGUIMIENTO.md` actualizado.

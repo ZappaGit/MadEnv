@@ -7,6 +7,10 @@ dependencies = [
     "fastapi>=0.115",
     "uvicorn>=0.30",
     "pydantic-settings>=2.4",
+    "sqlalchemy>=2.0",
+    "geoalchemy2>=0.15",
+    "alembic>=1.13",
+    "psycopg[binary]>=3.2",
 ]
 
 [project.optional-dependencies]
@@ -20,7 +24,8 @@ dev = [
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 pythonpath = ["."]
-addopts = "-ra"
+addopts = "-ra --strict-markers"
+markers = ["integracion: necesita PostGIS (docker compose up -d postgis)"]
 
 [tool.ruff]
 line-length = 100
