@@ -18,7 +18,7 @@ pip install -e ".[dev]"
 
 | Acción | Comando |
 |---|---|
-| Tests | `pytest` (requiere PostGIS: `docker compose up -d postgis`) |
+| Tests | `pytest` (requiere PostGIS y Redis: `docker compose up -d postgis redis`) |
 | Tests sin Docker | `pytest -m "not integracion"` |
 | Lint | `ruff check .` |
 | Tipos | `mypy` |

@@ -23,7 +23,7 @@ Reglas:
 ```
 
 ## Criterio de cierre
-- [ ] Tests de cada caso de CartoCiudad en verde, sin red.
-- [ ] Segunda llamada verificada sin petición HTTP.
-- [ ] Mapa de errores documentado y probado.
-- [ ] `docs/SEGUIMIENTO.md` actualizado.
+- [x] Tests de cada caso de CartoCiudad en verde, sin red.
+- [x] Segunda llamada verificada sin petición HTTP.
+- [x] Mapa de errores documentado y probado.
+- [x] `docs/SEGUIMIENTO.md` actualizado.

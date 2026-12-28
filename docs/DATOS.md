@@ -18,6 +18,10 @@ Todas las columnas son obligatorias: no se puede guardar un equipamiento sin fue
 
 La Fase 3 tendrá que añadir el identificador externo de la fuente para que la importación sea idempotente.
 
+## Tabla `geocode_cache`
+
+Direcciones ya resueltas: `clave` (dirección normalizada, clave primaria), `direccion`, `lat`, `lon` y `actualizado_en`. Uso en [GEOCODIFICACION.md](GEOCODIFICACION.md).
+
 ## Consulta por radio
 
 `buscar_en_radio(sesion, lat, lon, radio_m, categoria=None)`, en `app/repositories/equipamientos.py`.
