@@ -28,11 +28,12 @@ Prompt de la fase: [docs/fases/F1-dominio-espacial.md](fases/F1-dominio-espacial
 
 | # | Tarea | Estado | Fecha |
 |---|---|---|---|
-| 1.1 | Tests y lógica de proximidad | ⬜ | |
-| 1.2 | Modelo Equipamiento y migración Alembic | ⬜ | |
-| 1.3 | Repositorio `buscar_en_radio` con PostGIS real | ⬜ | |
+| 1.1 | Tests y lógica de proximidad (`app/services/proximity.py`) | ✅ | 2026-12-28 |
+| 1.2 | Modelo Equipamiento y migración Alembic, aplicable y reversible. Índice GIST comprobado con `\d equipamientos` | ✅ | 2026-12-28 |
+| 1.3 | Repositorio `buscar_en_radio` con PostGIS real. Con 50.000 puntos sintéticos, `EXPLAIN` confirma que usa el índice GIST | ✅ | 2026-12-28 |
+| 1.4 | PostGIS como servicio en CI y [DATOS.md](DATOS.md) | ✅ | 2026-12-28 |
 
-**Tokens (real / estimado):** — / 0,4 M entrada, 50 k salida
+**Tokens (real / estimado):** sin medir / 0,4 M entrada, 50 k salida
 **Coste AWS:** 0
 
 ## Fase 2 – Geocodificación

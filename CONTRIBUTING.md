@@ -18,12 +18,15 @@ pip install -e ".[dev]"
 
 | Acción | Comando |
 |---|---|
-| Tests | `pytest` |
+| Tests | `pytest` (requiere PostGIS: `docker compose up -d postgis`) |
+| Tests sin Docker | `pytest -m "not integracion"` |
 | Lint | `ruff check .` |
 | Tipos | `mypy` |
+| Migraciones | `alembic upgrade head` (en el contenedor: `docker compose run --rm api alembic upgrade head`) |
 | Stack local | `docker compose up -d` (requiere Docker) |
 
 ## Reglas
 - Ninguna fase se cierra sin actualizar `docs/SEGUIMIENTO.md`.
 - Las decisiones relevantes van en `docs/decisiones/` (un ADR por decisión).
 - Los tests no llaman a la red: CartoCiudad y datos abiertos se simulan con fixtures.
+- Los tests de integración usan PostGIS real en una base de datos desechable; no tocan los datos locales.

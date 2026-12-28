@@ -4,7 +4,7 @@ API que, dada una dirección o una urbanización de Madrid, devuelve los equipam
 
 ## Estado
 
-Fase 0 (andamiaje). Ver [docs/SEGUIMIENTO.md](docs/SEGUIMIENTO.md).
+Fase 1 (dominio y consulta espacial). Ver [docs/SEGUIMIENTO.md](docs/SEGUIMIENTO.md).
 
 ## Arranque local
 
@@ -12,6 +12,8 @@ Fase 0 (andamiaje). Ver [docs/SEGUIMIENTO.md](docs/SEGUIMIENTO.md).
 python -m venv .venv
 .venv/Scripts/activate
 pip install -e ".[dev]"
+docker compose up -d postgis
+alembic upgrade head
 pytest
 uvicorn app.main:app --reload
 ```
@@ -21,6 +23,7 @@ Stack con Docker: `docker compose up -d` (levanta API, PostGIS y Redis). El work
 ## Documentación
 
 - [CONTRIBUTING.md](CONTRIBUTING.md): flujo TDD y comandos.
+- [docs/DATOS.md](docs/DATOS.md): modelo de datos, consulta por radio y migraciones.
 - [docs/decisiones/](docs/decisiones/): decisiones de arquitectura (ADR).
 
 ## Alcance inicial (MVP)
