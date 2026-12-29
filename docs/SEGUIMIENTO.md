@@ -55,12 +55,12 @@ Prompt de la fase: [docs/fases/F3-importacion-mvp.md](fases/F3-importacion-mvp.m
 
 | # | Tarea | Estado | Fecha |
 |---|---|---|---|
-| 3.0 | Confirmar catálogo y licencia en datos.madrid.es (bloqueante) | ⬜ | |
-| 3.1 | Normalizador con muestra real | ⬜ | |
-| 3.2 | Job de importación idempotente | ⬜ | |
-| 3.3 | `GET /entorno` con contrato y e2e | ⬜ | |
+| 3.0 | Confirmar catálogo y licencia en datos.madrid.es (bloqueante): conjunto 300614, CC BY 4.0 ([CAPAS.md](CAPAS.md)) | ✅ | 2026-12-29 |
+| 3.1 | Normalizador con muestra real. No reproyecta: la fuente trae latitud y longitud correctas, y sus X/Y fallan en 210 centros | ✅ | 2026-12-29 |
+| 3.2 | Job de importación idempotente con arq. Importación real: 1.402 centros | ✅ | 2026-12-29 |
+| 3.3 | `GET /entorno` con contrato y e2e. Probado también con datos y direcciones reales | ✅ | 2026-12-29 |
 
-**Tokens (real / estimado):** — / 0,7 M entrada, 80 k salida
+**Tokens (real / estimado):** sin medir / 0,7 M entrada, 80 k salida
 **Coste AWS:** 0
 
 ## Fase 4 – Más capas
@@ -122,9 +122,6 @@ Prompt de la fase: [docs/fases/F5-endurecimiento-aws.md](fases/F5-endurecimiento
 **Coste AWS (real / estimado):** — / 15–80 USD/mes según opción A o B
 
 ## Decisiones abiertas
-- Catálogo exacto de capas y licencia (bloquea Fase 3).
 - Caché de geocodificación: guarda la dirección tal como se escribe, incluidos piso y puerta. Decidir antes de publicar el servicio.
 - Licencia de Catastro y calidad de `numberOfDwellings` (bloquea la importación de la Fase 4c, [ADR 0005](decisiones/0005-catastro-en-madenv.md)).
 - Qué cuenta como urbanización y cómo cubrir la búsqueda por urbanización que promete el README, sin fase asignada (la tarea 4c.6 estudia solo la definición).
-- Worker de Compose: en perfil `worker` hasta que exista `app.workers.importar` y `arq` en dependencias (Fase 3, [ADR 0004](decisiones/0004-worker-compose-en-perfil.md)).
-- CI en remoto (GitHub Actions) sin validar: pendiente de un push autorizado.

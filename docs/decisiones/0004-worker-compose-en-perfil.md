@@ -1,6 +1,6 @@
 # ADR 0004: Worker de Compose en perfil opcional hasta la Fase 3
 
-**Estado:** aceptada
+**Estado:** sustituida el 2026-12-29. El módulo ya existe (Fase 3): el worker arranca sin perfil y un servicio `migrar` aplica antes las migraciones.
 
 ## Contexto
 `docker-compose.yml` define el servicio `worker` con `arq app.workers.importar.WorkerSettings`. Ese módulo aún no existe (llega en la Fase 3) y `arq` no está en las dependencias, así que la imagen tampoco lo incluye.

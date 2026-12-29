@@ -1,0 +1,382 @@
+{
+  "@context": {
+    "c": "http://www.w3.org/2002/12/cal#",
+    "dcterms": "http://purl.org/dc/terms/",
+    "geo": "http://www.w3.org/2003/01/geo/wgs84_pos#",
+    "loc": "http://purl.org/ctic/infraestructuras/localizacion#",
+    "org": "http://purl.org/ctic/infraestructuras/organizacion#",
+    "vcard": "http://www.w3.org/2006/vcard/ns#",
+    "schema": "https://schema.org/",
+    "title": "vcard:fn",
+    "id": "dcterms:identifier",
+    "relation": "dcterms:relation",
+    "references": "dcterms:references",
+    "address": "vcard:adr",
+    "area": "loc:barrio",
+    "district": "loc:distrito",
+    "locality": "vcard:locality",
+    "postal-code": "vcard:postal-code",
+    "street-address": "vcard:street-address",
+    "location": "vcard:geo",
+    "latitude": "geo:lat",
+    "longitude": "geo:long",
+    "organization": "vcard:org",
+    "organization-desc": "dcterms:description",
+    "accesibility": "org:accesibilidad",
+    "services": "org:servicios",
+    "schedule": "org:horario",
+    "organization-name": "vcard:organization-name",
+    "description": "c:summary",
+    "link": "c:url",
+    "uid": "c:uid",
+    "dtstart": "c:dtstart",
+    "dtend": "c:dtend",
+    "time": "c:time",
+    "excluded-days": "c:exdate",
+    "event-location": "c:location",
+    "free": "schema:free",
+    "price": "c:resource",
+    "recurrence": "c:rrule",
+    "days": "c:byday",
+    "frequency": "c:freq",
+    "interval": "c:interval",
+    "audience": "dc:audience"
+  },
+  "@graph": [
+    {
+      "@id": "https://datos.madrid.es/egob/catalogo/tipo/entidadesyorganismos/176850-ceipso-adolfo-suarez.json",
+      "@type": "https://datos.madrid.es/egob/kos/entidadesYorganismos/CentrosEducacion/ColegiosPublicos",
+      "id": "176850",
+      "title": "CEIPSO Adolfo Suárez",
+      "relation": "http://www.madrid.es/sites/v/index.jsp?vgnextchannel=bfa48ab43d6bb410VgnVCM100000171f5a0aRCRD&vgnextoid=a9344b6faa61c010VgnVCM1000000b205a0aRCRD",
+      "address": {
+        "district": {
+          "@id": "https://datos.madrid.es/egob/kos/Provincia/Madrid/Municipio/Madrid/Distrito/Hortaleza"
+        },
+        "area": {
+          "@id": "https://datos.madrid.es/egob/kos/Provincia/Madrid/Municipio/Madrid/Distrito/Hortaleza/Barrio/Valdefuentes"
+        },
+        "locality": "MADRID",
+        "postal-code": "28050",
+        "street-address": "CALLE INFANTA CATALINA MICAELA 31"
+      },
+      "location": {
+        "latitude": 40.48860266655876,
+        "longitude": -3.6525544243312855
+      },
+      "organization": {
+        "organization-desc": " ENSEÑANZAS: Segundo ciclo de E. Infantil - Primaria - Educación Secundaria Obligatoria BUS: 174",
+        "accesibility": "0",
+        "schedule": "",
+        "services": "Comedor - Horario ampliado - Planes de mejora.",
+        "organization-name": "CEIPSO Adolfo Suárez"
+      }
+    },
+    {
+      "@id": "https://datos.madrid.es/egob/catalogo/tipo/entidadesyorganismos/167390-academia-dario-estudio.json",
+      "@type": "https://datos.madrid.es/egob/kos/entidadesYorganismos/CentrosEducacion/ColegiosPrivadosConcertados",
+      "id": "167390",
+      "title": "Academia Darío Estudio",
+      "relation": "http://www.madrid.es/sites/v/index.jsp?vgnextchannel=bfa48ab43d6bb410VgnVCM100000171f5a0aRCRD&vgnextoid=bfb1ff632081c010VgnVCM1000000b205a0aRCRD",
+      "address": {
+        "district": {
+          "@id": "https://datos.madrid.es/egob/kos/Provincia/Madrid/Municipio/Madrid/Distrito/Centro"
+        },
+        "area": {
+          "@id": "https://datos.madrid.es/egob/kos/Provincia/Madrid/Municipio/Madrid/Distrito/Centro/Barrio/Palacio"
+        },
+        "locality": "MADRID",
+        "postal-code": "28013",
+        "street-address": "CALLE GRAN VIA 63"
+      },
+      "location": {
+        "latitude": 40.42249057800178,
+        "longitude": -3.7098176178133118
+      },
+      "organization": {
+        "organization-desc": " ENSEÑANZA: BACHILLERATO (Humanidades  y C. Sociales - Ciencias y Tecnología) METRO: Santo Domingo, Plaza España BUS: 1 , 2 , 44 , 46 , 74 , 75 , 133 , 148 , 202",
+        "accesibility": "0",
+        "schedule": "",
+        "services": "",
+        "organization-name": "Academia Darío Estudio"
+      }
+    },
+    {
+      "@id": "https://datos.madrid.es/egob/catalogo/tipo/entidadesyorganismos/5236566-casa-ninos-daniel-vazquez-diaz.json",
+      "@type": "https://datos.madrid.es/egob/kos/entidadesYorganismos/CentrosEducacion/EscuelasInfantilesPublicas",
+      "id": "5236566",
+      "title": "Casa de Niños Daniel Vázquez Díaz",
+      "relation": "http://www.madrid.es/sites/v/index.jsp?vgnextchannel=bfa48ab43d6bb410VgnVCM100000171f5a0aRCRD&vgnextoid=85133ceac6b4f110VgnVCM2000000c205a0aRCRD",
+      "address": {
+        "district": {
+          "@id": "https://datos.madrid.es/egob/kos/Provincia/Madrid/Municipio/Madrid/Distrito/Moncloa-Aravaca"
+        },
+        "area": {
+          "@id": "https://datos.madrid.es/egob/kos/Provincia/Madrid/Municipio/Madrid/Distrito/Moncloa-Aravaca/Barrio/Valdezarza"
+        },
+        "locality": "MADRID",
+        "postal-code": "28039",
+        "street-address": "CALLE ARMENTEROS 46"
+      },
+      "location": {
+        "latitude": 40.464777111936684,
+        "longitude": -3.7130226942453906
+      },
+      "organization": {
+        "organization-desc": " ENSEÑANZA: Educación infantil (Primer Ciclo) METRO: Valdezarza BUS: 126, 127, 132",
+        "accesibility": "0",
+        "schedule": "",
+        "services": "Planes de mejora",
+        "organization-name": "Casa de Niños Daniel Vázquez Díaz"
+      }
+    },
+    {
+      "@id": "https://datos.madrid.es/egob/catalogo/tipo/entidadesyorganismos/62689-centro-regional-ensenanzas-integradas-sagrado-corazon-jesus.json",
+      "@type": "https://datos.madrid.es/egob/kos/entidadesYorganismos/CentrosEducacion/InstitutosEnseñanzaSecundaria",
+      "id": "62689",
+      "title": "Centro Regional Enseñanzas Integradas Sagrado Corazón de Jesús",
+      "relation": "http://www.madrid.es/sites/v/index.jsp?vgnextchannel=bfa48ab43d6bb410VgnVCM100000171f5a0aRCRD&vgnextoid=15c7598d1351c010VgnVCM1000000b205a0aRCRD",
+      "address": {
+        "district": {
+          "@id": "https://datos.madrid.es/egob/kos/Provincia/Madrid/Municipio/Madrid/Distrito/Fuencarral-ElPardo"
+        },
+        "area": {
+          "@id": "https://datos.madrid.es/egob/kos/Provincia/Madrid/Municipio/Madrid/Distrito/Fuencarral-ElPardo/Barrio/ElGoloso"
+        },
+        "locality": "MADRID",
+        "postal-code": "28049",
+        "street-address": "CAMINO CARRETERA DE EL PARDO A COLMENAR VIEJO KM.13500"
+      },
+      "location": {
+        "latitude": 40.528281841913156,
+        "longitude": -3.6921366876182233
+      },
+      "organization": {
+        "organization-desc": " ENSEÑANZAS: Educación Secundaria Obligatoria, Programas de cualificación profesional inicial voluntarios y obligatorios, Formación Profesional Grado Medio y grado superior, Enseñanza inicial básica  de personas adultas, Educación Secundaria Obligatoria para personas adultas. BUS: 47, 108, 118",
+        "accesibility": "0",
+        "schedule": "",
+        "services": "",
+        "organization-name": "Centro Regional Enseñanzas Integradas Sagrado Corazón de Jesús"
+      }
+    },
+    {
+      "@id": "https://datos.madrid.es/egob/catalogo/tipo/entidadesyorganismos/11576332-aula-estudio-manoteras-sala-estudio-hortaleza-.json",
+      "@type": "https://datos.madrid.es/egob/kos/entidadesYorganismos/SalasEstudioLectura",
+      "id": "11576332",
+      "title": "Aula de estudio de Manoteras. Sala de estudio (Hortaleza)",
+      "relation": "http://www.madrid.es/sites/v/index.jsp?vgnextchannel=bfa48ab43d6bb410VgnVCM100000171f5a0aRCRD&vgnextoid=27ada5bf3137e710VgnVCM1000001d4a900aRCRD",
+      "address": {
+        "district": {
+          "@id": "https://datos.madrid.es/egob/kos/Provincia/Madrid/Municipio/Madrid/Distrito/Hortaleza"
+        },
+        "area": {
+          "@id": "https://datos.madrid.es/egob/kos/Provincia/Madrid/Municipio/Madrid/Distrito/Hortaleza/Barrio/ApostolSantiago"
+        },
+        "locality": "MADRID",
+        "postal-code": "28033",
+        "street-address": "CALLE CUEVAS DEL ALMANZORA 187"
+      },
+      "location": {
+        "latitude": 40.477775164880356,
+        "longitude": -3.6583397911756297
+      },
+      "organization": {
+        "organization-desc": "  Metro: Manoteras (línea 4)",
+        "accesibility": "1",
+        "schedule": "De lunes a domingo, de 9 a 14 y de 15 a 21 horas.  Cerrado 1, 5 y 6 de enero, 2 de mayo y 31 de diciembre.",
+        "services": "Aforo: 60 plazas Acceso a ordenadores Wifi",
+        "organization-name": "Aula de estudio de Manoteras. Sala de estudio (Hortaleza)"
+      }
+    },
+    {
+      "@id": "https://datos.madrid.es/egob/catalogo/tipo/entidadesyorganismos/12778176-fundacion-instituto-san-jose.json",
+      "@type": "https://datos.madrid.es/egob/kos/entidadesYorganismos/CentrosAtencionMedica/HospitalesClinicasSanatorios",
+      "id": "12778176",
+      "title": "Fundación Instituto San José",
+      "relation": "http://www.madrid.es/sites/v/index.jsp?vgnextchannel=bfa48ab43d6bb410VgnVCM100000171f5a0aRCRD&vgnextoid=fabb906c638e6910VgnVCM2000001f4a900aRCRD",
+      "address": {
+        "district": {
+          "@id": "https://datos.madrid.es/egob/kos/Provincia/Madrid/Municipio/Madrid/Distrito/Latina"
+        },
+        "area": {
+          "@id": "https://datos.madrid.es/egob/kos/Provincia/Madrid/Municipio/Madrid/Distrito/Latina/Barrio/CuatroVientos"
+        },
+        "locality": "MADRID",
+        "postal-code": "28054",
+        "street-address": "CALLE PINAR DE SAN JOSE 98"
+      },
+      "location": {
+        "latitude": 40.36209379003986,
+        "longitude": -3.774890979411398
+      },
+      "organization": {
+        "organization-desc": "  Consulta los siguientes enlaces:",
+        "accesibility": "3",
+        "schedule": "",
+        "services": "",
+        "organization-name": "Fundación Instituto San José"
+      }
+    },
+    {
+      "@id": "https://datos.madrid.es/egob/catalogo/tipo/entidadesyorganismos/5164741-colegio-highlands-encinar.json",
+      "@type": "https://datos.madrid.es/egob/kos/entidadesYorganismos/CentrosEducacion",
+      "id": "5164741",
+      "title": "Colegio Highlands El Encinar",
+      "relation": "http://www.madrid.es/sites/v/index.jsp?vgnextchannel=bfa48ab43d6bb410VgnVCM100000171f5a0aRCRD&vgnextoid=7ca2cac5b3a9d110VgnVCM1000000b205a0aRCRD",
+      "address": {
+        "district": {
+          "@id": "https://datos.madrid.es/egob/kos/Provincia/Madrid/Municipio/Madrid/Distrito/Hortaleza"
+        },
+        "area": {
+          "@id": "https://datos.madrid.es/egob/kos/Provincia/Madrid/Municipio/Madrid/Distrito/Hortaleza/Barrio/Valdefuentes"
+        },
+        "locality": "MADRID",
+        "postal-code": "28055",
+        "street-address": "CALLE SAN ENRIQUE DE OSSO 46"
+      },
+      "location": {
+        "latitude": 40.50402446123954,
+        "longitude": -3.638554034863201
+      },
+      "organization": {
+        "organization-desc": " ENSEÑANZA: Educación Infantil (Primer y segundo ciclo) - Primaria - ESO - BACHILLERATO (Ciencias y Tecnología - Humanidades y Ciencias Sociales- Artes - Artes plásticas, diseño e imagen) ",
+        "accesibility": "0",
+        "schedule": "",
+        "services": "",
+        "organization-name": "Colegio Highlands El Encinar"
+      }
+    },
+    {
+      "@id": "https://datos.madrid.es/egob/catalogo/tipo/entidadesyorganismos/11047922-colegio-ingenio.json",
+      "id": "11047922",
+      "title": "Colegio  Ingenio",
+      "relation": "http://www.madrid.es/sites/v/index.jsp?vgnextchannel=bfa48ab43d6bb410VgnVCM100000171f5a0aRCRD&vgnextoid=50a4231bd92fd610VgnVCM2000001f4a900aRCRD",
+      "address": {
+        "district": {
+          "@id": "https://datos.madrid.es/egob/kos/Provincia/Madrid/Municipio/Madrid/Distrito/Moncloa-Aravaca"
+        },
+        "area": {
+          "@id": "https://datos.madrid.es/egob/kos/Provincia/Madrid/Municipio/Madrid/Distrito/Moncloa-Aravaca/Barrio/Aravaca"
+        },
+        "locality": "MADRID",
+        "postal-code": "28023",
+        "street-address": "CALLE ZENIT 15"
+      },
+      "location": {
+        "latitude": 40.463117247818126,
+        "longitude": -3.7903738759570067
+      },
+      "organization": {
+        "organization-desc": " ENSEÑANZA: Educación Infantil - Primaria - ESO Bus: 160, 161",
+        "accesibility": "0",
+        "schedule": "",
+        "services": "",
+        "organization-name": "Colegio  Ingenio"
+      }
+    },
+    {
+      "@id": "https://datos.madrid.es/egob/catalogo/tipo/entidadesyorganismos/12780394-templo-debod-moncloa-aravaca-.json",
+      "id": "12780394",
+      "title": "Templo de Debod (Moncloa-Aravaca)",
+      "relation": "http://www.madrid.es/sites/v/index.jsp?vgnextchannel=bfa48ab43d6bb410VgnVCM100000171f5a0aRCRD&vgnextoid=ac7b4f02462f6910VgnVCM1000001d4a900aRCRD",
+      "address": {
+        "district": {
+          "@id": "https://datos.madrid.es/egob/kos/Provincia/Madrid/Municipio/Madrid/Distrito/Moncloa-Aravaca"
+        },
+        "area": {
+          "@id": "https://datos.madrid.es/egob/kos/Provincia/Madrid/Municipio/Madrid/Distrito/Moncloa-Aravaca/Barrio/CasaCampo"
+        },
+        "locality": "MADRID",
+        "postal-code": "28008",
+        "street-address": "CALLE FERRAZ 1"
+      },
+      "location": {
+        "latitude": 40.424301175943256,
+        "longitude": -3.7162688083251094
+      },
+      "organization": {
+        "organization-desc": "  Metro: Plaza de España (líneas 3 y 10) y Ventura Rodríguez (línea 3)  Bus: 1, 2, 3, 25, 39, 44, 46, 74, 75, 133, 138, 148, C1 y C2  Renfe: Príncipe Pío   Bus turístico: Ruta 1. PARADA 10 - Templo de Debod    Aparcamiento de coches: dentro del Área de Estacionamiento Regulado de la ciudad de Madrid.   BICIMAD (Servicio público de bicicletas de la ciudad de Madrid): Estación 115 (calle Evaristo San Miguel s/n.,entre Paseo Pintor Rosales y calle Ferraz)",
+        "accesibility": "1",
+        "schedule": "Al aire libre",
+        "services": "No dispone de WiFi Aforo aproximado 600 personas",
+        "organization-name": "Templo de Debod (Moncloa-Aravaca)"
+      }
+    },
+    {
+      "@id": "https://datos.madrid.es/egob/catalogo/tipo/entidadesyorganismos/8157392-escuela-ideo.json",
+      "@type": "https://datos.madrid.es/egob/kos/entidadesYorganismos/CentrosEducacion/ColegiosPrivadosConcertados",
+      "id": "8157392",
+      "title": "Escuela Ideo",
+      "relation": "http://www.madrid.es/sites/v/index.jsp?vgnextchannel=bfa48ab43d6bb410VgnVCM100000171f5a0aRCRD&vgnextoid=a6f2efa3a73de410VgnVCM2000000c205a0aRCRD",
+      "address": {
+        "district": {
+          "@id": "https://datos.madrid.es/egob/kos/Provincia/Madrid/Municipio/Madrid/Distrito/Fuencarral-ElPardo"
+        },
+        "locality": "MADRID",
+        "postal-code": "28048",
+        "street-address": "CARRETERA COLMENAR VIEJO 16"
+      },
+      "organization": {
+        "organization-desc": " Enseñanzas   Primer Ciclo de Educación Infantil Segundo Ciclo de Educación Infantil Educación Primaria Educación Secundaria Obligatoria Bachillerato: Ciencias - Humanidades y Ciencias Sociales - Artes BUS: 712, 713 Cercanías: El Goloso",
+        "accesibility": "0",
+        "schedule": "",
+        "services": "",
+        "organization-name": "Escuela Ideo"
+      }
+    },
+    {
+      "@id": "https://datos.madrid.es/egob/catalogo/tipo/entidadesyorganismos/8350056-colegio-stella-maris-prep-school.json",
+      "@type": "https://datos.madrid.es/egob/kos/entidadesYorganismos/CentrosEducacion/ColegiosPrivadosConcertados",
+      "id": "8350056",
+      "title": "Colegio Stella Maris &amp; Prep School",
+      "relation": "http://www.madrid.es/sites/v/index.jsp?vgnextchannel=bfa48ab43d6bb410VgnVCM100000171f5a0aRCRD&vgnextoid=5a65feb959f11510VgnVCM2000000c205a0aRCRD",
+      "address": {
+        "district": {
+          "@id": "https://datos.madrid.es/egob/kos/Provincia/Madrid/Municipio/Madrid/Distrito/Moncloa-Aravaca"
+        },
+        "area": {
+          "@id": "https://datos.madrid.es/egob/kos/Provincia/Madrid/Municipio/Madrid/Distrito/Moncloa-Aravaca/Barrio/Valdemarin"
+        },
+        "locality": "MADRID",
+        "postal-code": "28023",
+        "street-address": "CALLE VALDESQUI 16"
+      },
+      "location": {
+        "latitude": 40.46430721453538,
+        "longitude": -3.7707908628812143
+      },
+      "organization": {
+        "organization-desc": " Enseñanza: Educación Primaria - Educación  Secundaria BUS: 161 , 162",
+        "accesibility": "0",
+        "schedule": "",
+        "services": "",
+        "organization-name": "Colegio Stella Maris &amp; Prep School"
+      }
+    },
+    {
+      "@id": "https://datos.madrid.es/egob/catalogo/tipo/entidadesyorganismos/6730-colegio-publico-educacion-especial-quinta.json",
+      "@type": "https://datos.madrid.es/egob/kos/entidadesYorganismos/CentrosEducacion/CentrosPublicosEducacionEspecial",
+      "id": "6730",
+      "title": "Colegio Público de Educación Especial La Quinta",
+      "relation": "http://www.madrid.es/sites/v/index.jsp?vgnextchannel=bfa48ab43d6bb410VgnVCM100000171f5a0aRCRD&vgnextoid=29ad3b54d771c010VgnVCM1000000b205a0aRCRD",
+      "address": {
+        "district": {
+          "@id": "https://datos.madrid.es/egob/kos/Provincia/Madrid/Municipio/Madrid/Distrito/Fuencarral-ElPardo"
+        },
+        "area": {
+          "@id": "https://datos.madrid.es/egob/kos/Provincia/Madrid/Municipio/Madrid/Distrito/Fuencarral-ElPardo/Barrio/ElPardo"
+        },
+        "locality": "MADRID",
+        "postal-code": "28035",
+        "street-address": "CARRETERA SOMONTES AL PALACIO DE LA REAL QUINTA 1"
+      },
+      "organization": {
+        "organization-desc": " Enseñanzas  Educación especial:  Educación infantil  Educación Básica Obligatoria  Transición vida adulta Desconocido",
+        "accesibility": "0",
+        "schedule": "",
+        "services": "Comedor - Transporte",
+        "organization-name": "Colegio Público de Educación Especial La Quinta"
+      }
+    }
+  ]
+}

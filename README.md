@@ -4,7 +4,7 @@ API que, dada una dirección o una urbanización de Madrid, devuelve los equipam
 
 ## Estado
 
-Fase 2 (geocodificación). Ver [docs/SEGUIMIENTO.md](docs/SEGUIMIENTO.md).
+Fase 3 (MVP: colegios y `GET /entorno`). Ver [docs/SEGUIMIENTO.md](docs/SEGUIMIENTO.md).
 
 ## Arranque local
 
@@ -14,23 +14,31 @@ python -m venv .venv
 pip install -e ".[dev]"
 docker compose up -d postgis redis
 alembic upgrade head
+python -m app.workers.importar
 pytest
 uvicorn app.main:app --reload
 ```
 
-Stack con Docker: `docker compose up -d` (levanta API, PostGIS y Redis). El worker de importación está en el perfil `worker` hasta la Fase 3 (ver [ADR 0004](docs/decisiones/0004-worker-compose-en-perfil.md)).
+Con Docker basta `docker compose up -d`: aplica las migraciones, levanta la API, PostGIS y Redis, y el worker importa los datos.
+
+```bash
+curl -G localhost:8000/entorno --data-urlencode "direccion=Calle de Alcalá 50"
+```
+
+Devuelve los centros a 1 km o menos, con distancia, tipo, fuente, licencia y fecha, y los totales a 500 m y 1 km. Documentación interactiva en `/docs`.
 
 ## Documentación
 
 - [CONTRIBUTING.md](CONTRIBUTING.md): flujo TDD y comandos.
 - [docs/DATOS.md](docs/DATOS.md): modelo de datos, consulta por radio y migraciones.
 - [docs/GEOCODIFICACION.md](docs/GEOCODIFICACION.md): direcciones, mapa de errores y caché.
+- [docs/CAPAS.md](docs/CAPAS.md): datos importados, licencias y limitaciones.
 - [docs/decisiones/](docs/decisiones/): decisiones de arquitectura (ADR).
 
 ## Alcance inicial (MVP)
 
 - Entrada: dirección de Madrid capital.
-- Una capa: equipamientos educativos municipales.
+- Una capa: centros educativos (públicos, concertados y privados).
 - Radio fijo (500 m y 1 km).
 - Endpoint `GET /entorno?direccion=...`.
 
@@ -42,6 +50,5 @@ Stack con Docker: `docker compose up -d` (levanta API, PostGIS y Redis). El work
 
 ## Pendiente de decidir
 
-- Catálogo exacto de capas del Ayuntamiento y su licencia de reutilización.
 - Si se incluye transporte (EMT, Metro, BiciMAD) desde el MVP o en una fase posterior.
 - Si el servicio se publica para otros laboratorios o solo para uso propio.

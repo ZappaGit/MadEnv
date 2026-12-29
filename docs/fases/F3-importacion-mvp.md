@@ -28,8 +28,8 @@ Reglas:
 ```
 
 ## Criterio de cierre
-- [ ] Normalizador probado con muestra real.
-- [ ] Reimportación idempotente verificada.
-- [ ] `GET /entorno` con contrato y e2e en verde.
-- [ ] `docs/CAPAS.md` y OpenAPI con ejemplos.
-- [ ] `docs/SEGUIMIENTO.md` actualizado.
+- [x] Normalizador probado con muestra real.
+- [x] Reimportación idempotente verificada.
+- [x] `GET /entorno` con contrato y e2e en verde.
+- [x] `docs/CAPAS.md` y OpenAPI con ejemplos.
+- [x] `docs/SEGUIMIENTO.md` actualizado.

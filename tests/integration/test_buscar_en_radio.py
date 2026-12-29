@@ -15,6 +15,8 @@ def crear(sesion):
     def _crear(nombre: str, lat: float, lon: float = LON, categoria: str = "educacion") -> None:
         sesion.add(
             Equipamiento(
+                capa="prueba",
+                id_externo=nombre,
                 categoria=categoria,
                 nombre=nombre,
                 geom=f"SRID=4326;POINT({lon} {lat})",

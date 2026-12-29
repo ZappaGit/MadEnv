@@ -1,4 +1,13 @@
 services:
+  migrar:
+    build: .
+    command: alembic upgrade head
+    environment:
+      DATABASE_URL: postgresql+psycopg://entorno:entorno@postgis:5432/entorno
+    depends_on:
+      postgis:
+        condition: service_healthy
+
   api:
     build: .
     command: uvicorn app.main:app --host 0.0.0.0 --port 8000
@@ -8,19 +17,22 @@ services:
       DATABASE_URL: postgresql+psycopg://entorno:entorno@postgis:5432/entorno
       REDIS_URL: redis://redis:6379/0
     depends_on:
-      - postgis
-      - redis
+      migrar:
+        condition: service_completed_successfully
+      redis:
+        condition: service_started
 
   worker:
     build: .
-    profiles: ["worker"]
     command: arq app.workers.importar.WorkerSettings
     environment:
       DATABASE_URL: postgresql+psycopg://entorno:entorno@postgis:5432/entorno
       REDIS_URL: redis://redis:6379/0
     depends_on:
-      - postgis
-      - redis
+      migrar:
+        condition: service_completed_successfully
+      redis:
+        condition: service_started
 
   postgis:
     image: postgis/postgis:16-3.4
@@ -32,6 +44,11 @@ services:
       - "5432:5432"
     volumes:
       - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "entorno"]
+      interval: 5s
+      timeout: 5s
+      retries: 12
 
   redis:
     image: redis:7-alpine

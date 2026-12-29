@@ -7,16 +7,17 @@ Modelo y consulta espacial. Decisión de base: [ADR 0002](decisiones/0002-postgi
 | Columna | Tipo | Notas |
 |---|---|---|
 | `id` | `integer` | Clave primaria interna |
-| `categoria` | `text` | Texto libre por ahora; el catálogo llega con `CAPAS.md` (Fase 3) |
+| `capa` | `text` | Capa de la que procede ([CAPAS.md](CAPAS.md)) |
+| `id_externo` | `text` | Identificador en la fuente, único dentro de la capa |
+| `categoria` | `text` | La de su capa |
+| `tipo` | `text` | Opcional: «Colegio público», «Escuela infantil privada»… |
 | `nombre` | `text` | |
 | `geom` | `geography(Point, 4326)` | WGS84, índice GIST `ix_equipamientos_geom` |
 | `fuente` | `text` | |
 | `licencia` | `text` | |
 | `descargado_en` | `timestamptz` | Fecha de descarga de la fuente |
 
-Todas las columnas son obligatorias: no se puede guardar un equipamiento sin fuente, licencia y fecha.
-
-La Fase 3 tendrá que añadir el identificador externo de la fuente para que la importación sea idempotente.
+Salvo `tipo`, todas las columnas son obligatorias: no se puede guardar un equipamiento sin fuente, licencia y fecha.
 
 ## Tabla `geocode_cache`
 
